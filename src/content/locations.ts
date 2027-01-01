@@ -32,7 +32,7 @@ export const serviceAreas: readonly ServiceArea[] = [
   {
     slug: "delhi",
     name: "Delhi",
-    intro: "Our office is in Zakir Nagar, Okhla. We have worked at NBCC Netaji Nagar and have a team in Vasant Kunj now.",
+    intro: "Our office is in Zakir Nagar, Okhla. We have projects at 21 Delhi Metro stations and a team in Vasant Kunj now, and have worked at NBCC Netaji Nagar.",
     detail:
       "Being based in the city makes site inspections, extinguisher pickup and maintenance visits simpler to arrange for offices, institutions and housing societies.",
     localWork: localWorkIn("delhi"),

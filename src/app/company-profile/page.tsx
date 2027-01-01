@@ -198,7 +198,7 @@ export default function CompanyProfilePage() {
           <h2 className={titleClasses}>How we deliver a project</h2>
           <ol className="mt-8 border-b border-line">
             {workProcess.map(({ title, detail }, index) => (
-              <li key={title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-line py-2.5 sm:grid-cols-[2rem_13.5rem_1fr]">
+              <li key={title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-line py-2 sm:grid-cols-[2rem_13.5rem_1fr]">
                 <span className="subhead text-xl text-blue-ink">{index + 1}</span>
                 <h3 className="subhead text-lg leading-snug">{title}</h3>
                 <p className="text-[0.95rem] text-slate max-sm:col-start-2">{detail}</p>
@@ -216,8 +216,8 @@ export default function CompanyProfilePage() {
             <tbody>
               {projectExperience.map(({ name, scope }) => (
                 <tr key={name} className="border-b border-line align-top">
-                  <th scope="row" className="w-2/5 px-5 py-3 font-semibold">{name}</th>
-                  <td className="px-5 py-3 text-slate">{scope}</td>
+                  <th scope="row" className="w-2/5 px-5 py-2.5 font-semibold">{name}</th>
+                  <td className="px-5 py-2.5 text-slate">{scope}</td>
                 </tr>
               ))}
             </tbody>

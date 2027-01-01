@@ -82,8 +82,9 @@ describe("service areas", () => {
 });
 
 describe("experience", () => {
-  it("lists every client row of the owner's company profile", () => {
+  it("lists the 21 Delhi Metro stations and every client row of the owner's company profile", () => {
     expect(projectExperience.map(({ name, scope }) => [name, scope])).toEqual([
+      ["Delhi Metro", "Projects at 21 stations"],
       ["Noida Metro Rail Corporation (NMRC)", "Fire fighting installation, hydrant pipeline and fabrication works"],
       ["NBCC, Netaji Nagar", "Fire fighting pipeline, fire hose cabinet (FHC) installation and painting works"],
       ["GPOA Project", "Fire protection system installation and execution"],

@@ -8,8 +8,9 @@
   /* Brand blue misses 4.5:1 for small text, so text uses a darker or lighter step of it. */
   --color-blue-ink: #1a5cc4;
   --color-blue-glow: #7eb0fb;
-  --color-green: #2fbf71;
-  --color-green-lift: #5ad28f;
+  /* Same green as the logo. It is too light for text or icons on white, so use it with navy. */
+  --color-green: #3ee103;
+  --color-green-lift: #7bf04d;
   --color-mist: #f3f5f7;
   --color-line: #d5dbe3;
   --color-slate: #4a5768;

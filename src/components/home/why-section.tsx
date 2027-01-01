@@ -18,7 +18,7 @@ export function WhySection() {
               <Icon
                 aria-hidden="true"
                 strokeWidth={1.5}
-                className="size-9 text-blue transition-[color,transform] duration-300 ease-out group-hover:-translate-y-1 group-hover:text-green"
+                className="size-9 text-blue transition-[color,transform] duration-300 ease-out group-hover:-translate-y-1 group-hover:text-navy"
               />
               <h3 className="subhead mt-6 text-lg leading-snug lg:mt-10">{title}</h3>
               <p className="mt-2 text-slate">{detail}</p>

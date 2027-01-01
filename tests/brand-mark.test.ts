@@ -8,3 +8,8 @@ it("browser tab icon uses the same mark as the website", () => {
   expect(icon).toContain(`d="${BRAND_MARK.accentPath}"`);
   expect(icon).toContain(`fill="${BRAND_MARK.accentColor}"`);
 });
+
+it("the site accent is the same green as the logo", () => {
+  const theme = readFileSync("src/app/globals.css", "utf8");
+  expect(theme).toContain(`--color-green: ${BRAND_MARK.accentColor};`);
+});
