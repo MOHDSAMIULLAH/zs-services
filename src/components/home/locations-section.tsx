@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { serviceLocations } from "@/config/site";
 import { ServiceMap } from "./service-map";
@@ -21,9 +22,15 @@ export function LocationsSection() {
             We also take on projects in other states, including current work in Chhattisgarh.
           </p>
           <p className="subhead mt-9 text-heading">Have a Project Anywhere in India? Let&rsquo;s Connect.</p>
-          <ButtonLink href="#enquiry" className="mt-5">
-            Share your project location
-          </ButtonLink>
+          <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <ButtonLink href="#enquiry">Share your project location</ButtonLink>
+            <Link
+              href="/locations"
+              className="inline-flex min-h-11 items-center font-semibold underline decoration-green decoration-2 underline-offset-6 hover:text-green"
+            >
+              See all service areas
+            </Link>
+          </div>
         </div>
         <ServiceMap />
       </div>

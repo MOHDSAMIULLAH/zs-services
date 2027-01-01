@@ -54,8 +54,8 @@ export function ServicesSection() {
               Our services
             </h2>
             <p className="mt-4 max-w-[56ch] text-lead text-haze">
-              One building, many systems. Pick a service to see where it runs, from the basement plant room to
-              the roof.
+              One building, many ways to protect it. Pick a service to see where it works, from the basement pump
+              room to the top floor.
             </p>
           </div>
           <Link

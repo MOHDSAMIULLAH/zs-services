@@ -15,10 +15,12 @@ import {
 } from "react";
 import { useForm } from "react-hook-form";
 import { Button, ButtonLink } from "@/components/ui/button";
+import type { EnquiryTopic } from "@/content/partnerships";
 import { cn } from "@/lib/cn";
 import { emailHref, phoneHref, whatsappHref } from "@/lib/contact-links";
 import { ATTACHMENT_ACCEPT, ATTACHMENT_HINT, findAttachmentError } from "@/lib/enquiry/attachments";
 import { buildWhatsappMessage } from "@/lib/enquiry/message";
+import { isPrefilledText } from "@/lib/enquiry/prefill";
 import {
   enquirySchema,
   REQUIREMENT_TYPES,
@@ -29,7 +31,7 @@ import {
   type EnquiryResponse,
 } from "@/lib/enquiry/schema";
 import { uuidv7 } from "@/lib/uuidv7";
-import { UrlPrefill, type Prefill } from "./url-prefill";
+import { UrlPrefill } from "./url-prefill";
 
 const SUBMIT_TIMEOUT_MS = 60_000;
 
@@ -207,9 +209,10 @@ export function EnquiryForm() {
   );
 
   const applyPrefill = useCallback(
-    ({ requirement, opening }: Prefill) => {
+    ({ requirement, opening }: EnquiryTopic) => {
       setValue("requirement", requirement);
-      if (opening && !getValues("details")) setValue("details", opening);
+      // Text the visitor typed stays. An untouched template from an earlier link does not.
+      if (isPrefilledText(getValues("details"))) setValue("details", opening);
     },
     [getValues, setValue],
   );

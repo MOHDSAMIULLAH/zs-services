@@ -1,22 +1,16 @@
 import type { StaticImageData } from "next/image";
-import commercialPaintingOffice from "@/assets/images/projects/sample-commercial-painting-office.jpg";
-import cableTray from "@/assets/images/projects/sample-electrical-cable-tray.jpg";
-import switchRoom from "@/assets/images/projects/sample-electrical-switch-room.jpg";
-import ducting from "@/assets/images/projects/sample-hvac-ducting.jpg";
-import outdoorUnits from "@/assets/images/projects/sample-hvac-outdoor-units.jpg";
-import floorCoating from "@/assets/images/projects/sample-industrial-floor-coating.jpg";
-import interiorFinishing from "@/assets/images/projects/sample-interior-finishing.jpg";
-import plantPiping from "@/assets/images/projects/sample-mep-plant-piping.jpg";
-import plumbingPlantRoom from "@/assets/images/projects/sample-plumbing-plant-room.jpg";
+import hoseRack from "@/assets/images/projects/sample-hose-rack.jpg";
+import metroHoseReel from "@/assets/images/projects/sample-metro-hose-reel.jpg";
+import callPoint from "@/assets/images/projects/sample-manual-call-point.jpg";
+import sprinklerPipework from "@/assets/images/projects/sample-sprinkler-pipework.jpg";
+import yardHydrant from "@/assets/images/projects/sample-yard-hydrant.jpg";
+import gasCylinders from "@/assets/images/services/fire-suppression.jpg";
 
 export const PROJECT_CATEGORIES = [
-  "MEP Installation",
-  "HVAC Systems",
-  "Electrical Works",
-  "Plumbing Works",
-  "Commercial Painting",
-  "Industrial Painting",
-  "Interior Finishing",
+  "Hydrants & Hose Reels",
+  "Sprinkler Systems",
+  "Fire Detection & Alarm",
+  "Gas Suppression",
 ] as const;
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
@@ -40,75 +34,51 @@ export type Project = {
  */
 export const projects: readonly Project[] = [
   {
-    id: "sample-floor-coating",
-    title: "Factory floor coating",
-    category: "Industrial Painting",
-    image: floorCoating,
-    imageAlt: "Factory hall with a glossy green coated floor and yellow line markings",
+    id: "sample-sprinkler-pipework",
+    title: "Overhead sprinkler pipework",
+    category: "Sprinkler Systems",
+    image: sprinklerPipework,
+    imageAlt: "Red sprinkler pipes hung in rows below a high industrial roof",
     isSample: true,
   },
   {
-    id: "sample-hvac-outdoor-units",
-    title: "Rooftop outdoor units",
-    category: "HVAC Systems",
-    image: outdoorUnits,
-    imageAlt: "Row of air conditioning outdoor units on a roof under a blue sky",
+    id: "sample-metro-hose-reel",
+    title: "Hose reel in a metro station",
+    category: "Hydrants & Hose Reels",
+    image: metroHoseReel,
+    imageAlt: "Red fire hose reel cabinet standing on a metro station platform",
     isSample: true,
   },
   {
-    id: "sample-switch-room",
-    title: "Electrical switch room",
-    category: "Electrical Works",
-    image: switchRoom,
-    imageAlt: "Switch room lined with electrical control panels on both sides",
+    id: "sample-yard-hydrant",
+    title: "Yard hydrant and hose cabinet",
+    category: "Hydrants & Hose Reels",
+    image: yardHydrant,
+    imageAlt: "Red hydrant valve beside a hose cabinet with two coiled hoses inside",
     isSample: true,
   },
   {
-    id: "sample-plant-piping",
-    title: "Plant equipment and piping",
-    category: "MEP Installation",
-    image: plantPiping,
-    imageAlt: "Stainless steel pipes, valves and motors in a process plant",
+    id: "sample-gas-suppression",
+    title: "Gas suppression cylinders",
+    category: "Gas Suppression",
+    image: gasCylinders,
+    imageAlt: "Technician checking an open red control panel beside gas suppression cylinders",
     isSample: true,
   },
   {
-    id: "sample-interior-finishing",
-    title: "Office interior finishing",
-    category: "Interior Finishing",
-    image: interiorFinishing,
-    imageAlt: "Finished office corridor with black framed glass partitions",
+    id: "sample-manual-call-point",
+    title: "Manual call point",
+    category: "Fire Detection & Alarm",
+    image: callPoint,
+    imageAlt: "Red manual call point fixed to a plain white wall",
     isSample: true,
   },
   {
-    id: "sample-plumbing-plant-room",
-    title: "Plant room pipework",
-    category: "Plumbing Works",
-    image: plumbingPlantRoom,
-    imageAlt: "Pipes, valves, pumps and gauges in a plant room with yellow walls",
-    isSample: true,
-  },
-  {
-    id: "sample-hvac-ducting",
-    title: "Exposed services in an atrium",
-    category: "HVAC Systems",
-    image: ducting,
-    imageAlt: "Large insulated pipes suspended below the ceiling of a bright atrium",
-    isSample: true,
-  },
-  {
-    id: "sample-office-painting",
-    title: "Office wall painting",
-    category: "Commercial Painting",
-    image: commercialPaintingOffice,
-    imageAlt: "Open office floor with dark painted walls and a pale floor",
-    isSample: true,
-  },
-  {
-    id: "sample-cable-tray",
-    title: "Overhead cable tray",
-    category: "Electrical Works",
-    image: cableTray,
-    imageAlt: "Cable ladder carrying blue and orange cables below a ceiling",
+    id: "sample-hose-rack",
+    title: "Hose rack and extinguisher",
+    category: "Hydrants & Hose Reels",
+    image: hoseRack,
+    imageAlt: "Fire hose folded on a rack beside a brass valve and a red fire extinguisher",
     isSample: true,
   },
 ];

@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check:config": "node scripts/check-config.mts"
+    "check:config": "node scripts/check-config.mts",
+    "build:profile": "node scripts/build-profile.mts"
   },
   "dependencies": {
     "@hookform/resolvers": "7.1.0",

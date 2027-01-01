@@ -32,12 +32,21 @@ type ButtonLinkProps = {
   readonly size?: ButtonSize;
   /** Layout only, such as width or margin. Use size for padding and height. */
   readonly className?: string;
+  /** For files in /public. The browser saves the file instead of opening a page. */
+  readonly isDownload?: boolean;
   readonly children: ReactNode;
 };
 
 /** Internal routes use Link. Phone, email, WhatsApp and other external targets use a plain anchor. */
-export function ButtonLink({ href, variant = "primary", size = "regular", className, children }: ButtonLinkProps) {
+export function ButtonLink({ href, variant = "primary", size = "regular", className, isDownload = false, children }: ButtonLinkProps) {
   const classes = buttonClasses(variant, size, className);
+  if (isDownload) {
+    return (
+      <a href={href} download className={classes}>
+        {children}
+      </a>
+    );
+  }
   if (href.startsWith("/") || href.startsWith("#")) {
     return (
       <Link href={href} className={classes}>

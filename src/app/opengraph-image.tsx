@@ -1,9 +1,12 @@
 import { ImageResponse } from "next/og";
 import { BRAND_MARK } from "@/lib/brand-mark";
+import { SHARE_IMAGE_TEXT } from "@/lib/metadata";
 
-export const alt = "MEP, infrastructure and painting execution across Delhi NCR and pan-India";
+export const alt = SHARE_IMAGE_TEXT;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const MARK_SCALE = 1.7;
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -20,22 +23,17 @@ export default function OpenGraphImage() {
           color: "#ffffff",
         }}
       >
-        <svg width="112" height="112" viewBox={BRAND_MARK.viewBox}>
-          <rect width="48" height="48" fill="#2fbf71" />
-          <path
-            d={BRAND_MARK.path}
-            fill="none"
-            stroke="#101c2c"
-            strokeWidth={BRAND_MARK.strokeWidth}
-            strokeMiterlimit={BRAND_MARK.miterLimit}
-          />
+        <svg width={BRAND_MARK.width * MARK_SCALE} height={BRAND_MARK.height * MARK_SCALE} viewBox={BRAND_MARK.viewBox}>
+          <path d={BRAND_MARK.basePath} fill="#ffffff" />
+          <path d={BRAND_MARK.accentPath} fill={BRAND_MARK.accentColor} />
         </svg>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 72, fontWeight: 700, lineHeight: 1.02 }}>
           <span>ENGINEERING EXCELLENCE.</span>
-          <span>BUILT TO PERFORM.</span>
+          <span>QUALITY EXECUTION.</span>
+          <span>RELIABLE SOLUTIONS.</span>
         </div>
-        <div style={{ display: "flex", fontSize: 34, color: "#b9c4d2" }}>
-          MEP, infrastructure and painting execution across Delhi NCR and pan-India
+        <div style={{ display: "flex", fontSize: 30, color: "#b9c4d2" }}>
+          {SHARE_IMAGE_TEXT}
         </div>
       </div>
     ),

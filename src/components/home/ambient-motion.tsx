@@ -14,7 +14,7 @@ export function AmbientMotion({ children }: { readonly children: ReactNode }) {
         type="button"
         onClick={() => setIsPaused(!isPaused)}
         aria-label={isPaused ? "Play background animation" : "Pause background animation"}
-        className="absolute right-[clamp(1.25rem,4vw,3.5rem)] bottom-10 z-10 hidden size-11 place-items-center border border-white/35 text-white transition-colors duration-200 hover:bg-white hover:text-navy md:grid motion-reduce:hidden"
+        className="absolute right-[clamp(1.25rem,4vw,3.5rem)] top-24 z-10 hidden size-11 place-items-center border border-white/35 text-white transition-colors duration-200 hover:bg-white hover:text-navy md:grid motion-reduce:hidden"
       >
         <Icon aria-hidden="true" className="size-4" />
       </button>

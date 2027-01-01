@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { mainNavigation } from "@/config/navigation";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { Logo } from "./logo";
 import { ScrollProgress } from "./scroll-progress";
@@ -45,12 +46,12 @@ export function SiteHeader() {
       <div ref={sentinelRef} aria-hidden="true" className="absolute top-0 h-6 w-px" />
       <header
         className={cn(
-          "on-dark fixed inset-x-0 top-0 z-40 text-white transition-[background-color,box-shadow] duration-300",
+          "on-dark fixed inset-x-0 top-0 z-40 text-white print:hidden transition-[background-color,box-shadow] duration-300",
           isScrolled && "bg-navy/95 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.8)] backdrop-blur-md",
         )}
       >
         <div className="wrap flex h-18 items-center justify-between gap-6 lg:h-20">
-          <Link href="/" aria-label="Home" className="min-w-0 py-2">
+          <Link href="/" aria-label={`${siteConfig.name} home`} className="min-w-0 py-2">
             <Logo />
           </Link>
 
@@ -63,13 +64,13 @@ export function SiteHeader() {
                     <Link
                       href={href}
                       aria-current={isCurrent ? "page" : undefined}
-                      className="group relative block px-3.5 py-3 text-[0.95rem] font-medium"
+                      className="group relative block px-2.5 py-3 text-[0.95rem] font-medium whitespace-nowrap xl:px-3.5"
                     >
                       {label}
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "absolute inset-x-3.5 bottom-2 h-0.5 origin-left bg-green transition-transform duration-300 ease-out",
+                          "absolute inset-x-2.5 bottom-2 xl:inset-x-3.5 h-0.5 origin-left bg-green transition-transform duration-300 ease-out",
                           isCurrent ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                         )}
                       />

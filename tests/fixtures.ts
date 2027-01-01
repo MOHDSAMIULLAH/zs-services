@@ -7,8 +7,8 @@ export const validEnquiry: Enquiry = {
   email: "person@example.com",
   designation: "Project Manager",
   projectLocation: "Sector 62, Noida",
-  requirement: "HVAC",
-  details: "Ducting and VRF installation for two office floors.",
+  requirement: "Fire Fighting",
+  details: "Sprinkler and hydrant installation for two office floors.",
 };
 
 export const ENQUIRY_ID = "01941f29-7c00-7aaa-8bbb-0123456789ab";

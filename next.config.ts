@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { companyProfilePath } from "./src/config/site.ts";
 
 const isDevelopment = process.env.NODE_ENV === "development";
 
@@ -10,7 +11,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob:",
   "font-src 'self'",
   `connect-src 'self'${isDevelopment ? " ws:" : ""}`,
-  "frame-src https://www.google.com",
+  "frame-src 'self' https://www.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -24,6 +25,23 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
+/** Lets the Portfolio page show the profile PDF in a frame. Other websites still cannot. */
+const companyProfileHeaders = [
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+];
+
+/** Pages that were published before the service list changed. */
+const retiredServicePaths = [
+  "/services/commercial-painting",
+  "/services/industrial-painting",
+  "/services/residential-exterior-painting",
+  "/services/electrical",
+  "/services/manpower-site-support",
+  "/services/plumbing",
+  "/services/mechanical-hvac",
 ];
 
 const nextConfig: NextConfig = {
@@ -43,7 +61,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  headers: async () => [{ source: "/:path*", headers: securityHeaders }],
+  redirects: async () =>
+    retiredServicePaths.map((source) => ({ source, destination: "/services", permanent: true })),
+  headers: async () => [
+    { source: "/:path*", headers: securityHeaders },
+    // The last matching rule wins, so this exception stays below the general one.
+    { source: companyProfilePath, headers: companyProfileHeaders },
+  ],
 };
 
 export default nextConfig;

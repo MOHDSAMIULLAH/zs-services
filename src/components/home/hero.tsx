@@ -4,7 +4,7 @@ import heroImage from "@/assets/images/hero/ceiling-services-installation.jpg";
 import { ButtonLink } from "@/components/ui/button";
 import { AmbientMotion } from "./ambient-motion";
 
-const headlineLines = ["Engineering", "excellence.", "Built to", "perform."] as const;
+const headlineLines = ["Engineering", "excellence.", "Quality", "execution."] as const;
 
 /** Service routes laid over the photograph like a coordination drawing. */
 const routes = [
@@ -82,11 +82,11 @@ export function Hero() {
           ))}
         </h1>
         <p className="subhead hero-fade mt-6 max-w-[36ch] text-heading leading-snug" style={msDelay(560)}>
-          Reliable MEP, Infrastructure & Painting Execution Solutions Across Delhi NCR and Pan-India.
+          Fire protection, installed and maintained across Delhi NCR and pan-India.
         </p>
         <p className="hero-fade mt-3 max-w-[60ch] text-haze max-sm:text-base" style={msDelay(640)}>
-          From complex MEP installations to professional commercial and industrial painting, we deliver
-          dependable execution solutions with a focus on quality, safety, and timely project delivery.
+          Hydrant, sprinkler, fire alarm and gas suppression systems, extinguisher supply and refilling, and
+          annual maintenance for infrastructure, commercial, residential and industrial projects.
         </p>
         <div className="hero-fade mt-7 flex flex-wrap gap-3" style={msDelay(720)}>
           <ButtonLink href="#enquiry" className="max-sm:w-full">Discuss Your Project</ButtonLink>

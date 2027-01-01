@@ -1,16 +1,20 @@
 import type { RequirementType } from "@/lib/enquiry/schema";
+import { requirementTemplates } from "./enquiry-templates";
 
 export type EnquiryTopic = {
   readonly requirement: RequirementType;
-  /** Opening line placed in the details field. The visitor can edit or delete it. */
+  /** Opening text placed in the details field. The visitor can edit or delete it. */
   readonly opening: string;
 };
 
 /** Topics that a link can pre-fill, as in /contact?topic=subcontracting */
 export const enquiryTopics = {
-  subcontracting: { requirement: "MEP Works", opening: "We would like to discuss MEP subcontracting for: " },
-  painting: { requirement: "Commercial Painting", opening: "We have a painting contract to discuss: " },
-  manpower: { requirement: "Manpower Supply", opening: "We need project-based manpower. Trades, numbers and dates: " },
+  subcontracting: { requirement: "Fire Fighting", opening: "We would like to discuss fire protection subcontracting for: " },
+  fire: { requirement: "Fire Fighting", opening: "We have a fire protection package to discuss: " },
+  maintenance: {
+    requirement: "Annual Maintenance Contract",
+    opening: requirementTemplates["Annual Maintenance Contract"] ?? "",
+  },
   partnership: { requirement: "Other", opening: "We would like to register or partner as a vendor. Our requirement: " },
 } as const satisfies Record<string, EnquiryTopic>;
 
@@ -25,8 +29,8 @@ export const partnershipCategories: ReadonlyArray<{
   readonly title: string;
   readonly detail: string;
 }> = [
-  { topic: "subcontracting", title: "MEP Subcontracting", detail: "Single trades or complete MEP packages for main contractors and builders." },
-  { topic: "painting", title: "Painting Contracts", detail: "Commercial, industrial, residential and exterior painting packages." },
-  { topic: "manpower", title: "Project-Based Manpower", detail: "Trade teams deployed to your programme and site." },
+  { topic: "subcontracting", title: "Fire Protection Subcontracting", detail: "A single system or the full fire package, for main contractors and builders." },
+  { topic: "fire", title: "New Building Packages", detail: "Hydrant, sprinkler, fire alarm and gas suppression works." },
+  { topic: "maintenance", title: "Maintenance Contracts", detail: "For building owners, facility teams and housing societies." },
   { topic: "partnership", title: "Vendor & Execution Partnerships", detail: "Vendor registration, rate discussions and ongoing execution support." },
 ];

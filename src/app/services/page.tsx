@@ -3,26 +3,25 @@ import Image from "next/image";
 import Link from "next/link";
 import servicesImage from "@/assets/images/pages/services.jpg";
 import { PartnershipSection } from "@/components/home/partnership-section";
+import { StartingPointsSection } from "@/components/services/starting-points-section";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHero } from "@/components/ui/page-hero";
 import {
+  SERVICE_GROUPS,
   serviceGroupTitles,
   servicePath,
   servicesInGroup,
   type Service,
-  type ServiceGroup,
 } from "@/content/services";
 import { enquiryPathForRequirement } from "@/lib/enquiry/links";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "MEP & Painting Services in Delhi NCR",
+  title: "Fire Protection & Maintenance Services",
   description:
-    "HVAC, electrical, plumbing, fire fighting, commercial and industrial painting, and site manpower across Noida, Greater Noida, Ghaziabad and Delhi NCR.",
+    "Fire fighting, fire detection and alarm, gas suppression, fire extinguisher supply and refilling, and annual maintenance contracts across Noida and Delhi NCR.",
   path: "/services",
 });
-
-const groups: readonly ServiceGroup[] = ["mep", "finishing"];
 
 function ServiceRow({ service }: { readonly service: Service }) {
   const path = servicePath(service.id);
@@ -66,15 +65,16 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        title="MEP, painting and site support"
-        intro="Take one trade or a complete package. Each service is executed to your approved drawings, scope and programme."
+        title="Fire protection, installed and maintained"
+        intro="Take one system or the complete fire package, then keep it working with refilling and a maintenance contract."
         image={servicesImage}
         trail={[{ label: "Services", href: "/services" }]}
       >
         <ButtonLink href="/contact#enquiry">Share your BOQ</ButtonLink>
       </PageHero>
+      <StartingPointsSection />
       <div className="wrap section-space space-y-20">
-        {groups.map((group) => {
+        {SERVICE_GROUPS.map((group) => {
           const groupServices = servicesInGroup(group);
           if (groupServices.length === 0) return null;
           return (

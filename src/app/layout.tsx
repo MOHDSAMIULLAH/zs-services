@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
+import { FloatingContact } from "@/components/layout/floating-contact";
 import { MobileActionBar } from "@/components/layout/mobile-action-bar";
 import { MotionProvider } from "@/components/layout/motion-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
         </noscript>
         <a
           href="#main"
-          className="fixed top-3 left-3 z-50 -translate-y-24 bg-green px-5 py-3 font-semibold text-navy focus:translate-y-0"
+          className="fixed top-3 left-3 z-50 -translate-y-24 bg-green px-5 py-3 font-semibold text-navy focus:translate-y-0 print:hidden"
         >
           Skip to main content
         </a>
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
           </main>
           <SiteFooter />
           <MobileActionBar />
+          <FloatingContact />
         </MotionProvider>
         <JsonLdScript data={localBusinessJsonLd()} />
       </body>

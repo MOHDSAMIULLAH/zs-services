@@ -18,13 +18,13 @@ export type Industry = {
 };
 
 export const industries: readonly Industry[] = [
-  { name: "Commercial Buildings", need: "Central cooling, power distribution and common-area finishing.", image: commercialBuildings, imageAlt: "Glass office towers seen from street level" },
-  { name: "Residential Developments", need: "Repeatable plumbing, wiring and painting across many units.", image: residential, imageAlt: "Modern apartment block with balconies" },
-  { name: "Hospitals & Healthcare", need: "Ventilation, reliable power and easily cleaned surfaces.", image: healthcare, imageAlt: "Bright, empty hospital corridor with seating" },
-  { name: "Educational Institutions", need: "Work phased around terms, exams and occupied classrooms.", image: education, imageAlt: "Large brick campus building behind a lawn" },
-  { name: "Corporate Offices", need: "Tight fit-out programmes with exposed or concealed services.", image: corporateOffices, imageAlt: "Office meeting area with a polished floor and wide windows" },
-  { name: "Shopping Malls", need: "Large air volumes, lighting and night-time working windows.", image: shoppingMalls, imageAlt: "Shopping mall atrium with a suspended light installation" },
-  { name: "Industrial Facilities", need: "Exhaust, process services, epoxy floors and protective coatings.", image: industrial, imageAlt: "Empty industrial hall with a reflective floor and strip lighting" },
+  { name: "Commercial Buildings", need: "Hydrants, sprinkler coverage and fire alarms on every floor.", image: commercialBuildings, imageAlt: "Glass office towers seen from street level" },
+  { name: "Residential Developments", need: "Fire risers and hose cabinets repeated across many floors.", image: residential, imageAlt: "Modern apartment block with balconies" },
+  { name: "Hospitals & Healthcare", need: "Early warning, and equipment rooms protected without water.", image: healthcare, imageAlt: "Bright, empty hospital corridor with seating" },
+  { name: "Educational Institutions", need: "Fire safety work phased around terms, exams and occupied classrooms.", image: education, imageAlt: "Large brick campus building behind a lawn" },
+  { name: "Corporate Offices", need: "Sprinkler and detector changes that keep up with tight fit-out programmes.", image: corporateOffices, imageAlt: "Office meeting area with a polished floor and wide windows" },
+  { name: "Shopping Malls", need: "Sprinklers over large open areas, and night-time working windows.", image: shoppingMalls, imageAlt: "Shopping mall atrium with a suspended light installation" },
+  { name: "Industrial Facilities", need: "Yard hydrants, hose reels and extinguishers matched to the process.", image: industrial, imageAlt: "Empty industrial hall with a reflective floor and strip lighting" },
   { name: "Infrastructure Projects", need: "Execution teams that fit the main contractor's sequence.", image: infrastructure, imageAlt: "Underside of a steel bridge resting on a concrete pier" },
-  { name: "Metro & Transit Facilities", need: "Ventilation, power and lighting for high-traffic spaces. We currently provide MEP services at NMRC.", image: metroTransit, imageAlt: "Elevated metro track and platform edge with city buildings beyond" },
+  { name: "Metro & Transit Facilities", need: "Hydrants and fire alarms for high-traffic spaces. We are currently working at NMRC.", image: metroTransit, imageAlt: "Elevated metro track and platform edge with city buildings beyond" },
 ];

@@ -12,8 +12,8 @@ export function CurrentWorkSection() {
             On site today
           </h2>
           <p className="mt-5 max-w-[48ch] text-lead text-slate">
-            We bring around 10 years of experience to MEP and painting execution. Our teams are working at
-            these locations now.
+            We bring around 10 years of experience to fire fighting, plumbing and MEP works. Our teams are
+            working at these locations now.
           </p>
           <ul className="mt-9 border-t-2 border-navy">
             {currentSites.map(({ name, location, scope }) => (

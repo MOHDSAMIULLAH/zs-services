@@ -15,8 +15,8 @@ export type SocialLink = {
 
 export type SiteConfig = {
   readonly name: string;
-  /** Path to a logo in /public, for example "/logo.svg". Null shows the built-in ZS mark. */
-  readonly logo: { readonly src: string; readonly width: number; readonly height: number } | null;
+  /** Path to a logo in /public. It sits on a dark background, so use the light version. */
+  readonly logo: { readonly src: string; readonly width: number; readonly height: number };
   /** International format, for example "+91 98765 00000". */
   readonly phone: string;
   /** International format. Used for wa.me links and the enquiry fallback. */
@@ -39,11 +39,11 @@ export type SiteConfig = {
 };
 
 export const siteConfig: SiteConfig = {
-  name: "Z S Services",
-  logo: null,
+  name: "ZS Services",
+  logo: { src: "/logo.svg", width: 2052, height: 488 },
   phone: "+91 99908 85712",
   whatsapp: "+91 93049 46935",
-  email: "samiullah0813@gmail.com",
+  email: "zsservices215@gmail.com",
   address: {
     street: "Zakir Nagar, Okhla",
     locality: "New Delhi",
@@ -61,7 +61,10 @@ export const siteConfig: SiteConfig = {
  * Inbox that receives enquiry form submissions. Exported on its own so that it is
  * only ever imported by server code and never reaches the browser bundle.
  */
-export const enquiryRecipientEmail = "samiullah0813@gmail.com";
+export const enquiryRecipientEmail = "zsservices215@gmail.com";
+
+/** Printed from the /company-profile page by `npm run build:profile`. */
+export const companyProfilePath = "/zs-services-company-profile.pdf";
 
 export type ServiceLocation = {
   readonly name: string;

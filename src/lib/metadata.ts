@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { isConfigured } from "@/config/placeholders";
 import { siteConfig } from "@/config/site";
 
-const SHARE_IMAGE_ALT = "MEP, infrastructure and painting execution across Delhi NCR and pan-India";
+export const SHARE_IMAGE_TEXT = "Fire protection systems and maintenance across Delhi NCR and pan-India";
 
 type PageMetadataInput = {
   readonly title: string;
@@ -29,7 +29,7 @@ export function pageMetadata({ title, description, path }: PageMetadataInput): M
       type: "website",
       locale: "en_IN",
       // A page-level openGraph object replaces the inherited one, so the shared image is named here.
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: SHARE_IMAGE_ALT }],
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: SHARE_IMAGE_TEXT }],
       ...(isConfigured(siteConfig.name) ? { siteName: siteConfig.name } : {}),
     },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: ["/opengraph-image"] },

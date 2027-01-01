@@ -4,15 +4,12 @@ import { z } from "zod";
 z.config({ jitless: true });
 
 export const REQUIREMENT_TYPES = [
-  "MEP Works",
-  "HVAC",
-  "Electrical",
-  "Plumbing",
   "Fire Fighting",
-  "Commercial Painting",
-  "Industrial Painting",
-  "Manpower Supply",
-  "Maintenance",
+  "Fire Alarm",
+  "Fire Suppression",
+  "Fire Extinguisher Supply",
+  "Fire Extinguisher Refilling",
+  "Annual Maintenance Contract",
   "Other",
 ] as const;
 

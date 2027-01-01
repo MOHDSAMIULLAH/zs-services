@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GuideSection } from "@/components/services/guide-section";
 import { ButtonLink } from "@/components/ui/button";
+import { FaqList } from "@/components/ui/faq-list";
 import { JsonLdScript } from "@/components/ui/json-ld";
 import { PageHero } from "@/components/ui/page-hero";
 import { RevealGroup, RevealItem } from "@/components/ui/reveal";
 import { serviceLocations } from "@/config/site";
+import { serviceGuides } from "@/content/guides";
 import { findService, servicePath, services } from "@/content/services";
 import { enquiryPathForRequirement } from "@/lib/enquiry/links";
 import { pageMetadata } from "@/lib/metadata";
@@ -34,6 +37,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const related = [...services.slice(position + 1), ...services.slice(0, position)].slice(0, RELATED_COUNT);
   const locationNames = new Intl.ListFormat("en-IN").format(serviceLocations.map(({ name }) => name));
   const enquiryPath = enquiryPathForRequirement(service.requirement);
+  const guide = serviceGuides[service.id];
 
   return (
     <>
@@ -54,11 +58,12 @@ export default async function ServicePage({ params }: ServicePageProps) {
         <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="scope-heading" className="display text-title">
-              What we execute
+              What is included
             </h2>
             <p className="mt-5 max-w-[52ch] text-lead text-slate">{service.overview}</p>
             <p className="mt-5 max-w-[52ch] text-slate">
-              Available in {locationNames}, and for projects in other states across India.
+              Available in {locationNames}
+              {service.group === "systems" ? ", and for projects in other states across India." : "."}
             </p>
           </div>
           <RevealGroup as="dl" className="border-t border-navy">
@@ -71,6 +76,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </RevealGroup>
         </div>
       </section>
+
+      {guide && <GuideSection guide={guide} />}
 
       <section aria-labelledby="quote-heading" className="on-green bg-green text-navy">
         <div className="wrap grid gap-x-16 gap-y-8 py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-20">
@@ -92,6 +99,15 @@ export default async function ServicePage({ params }: ServicePageProps) {
               Send your requirement
             </ButtonLink>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading" className="section-space bg-white">
+        <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <h2 id="faq-heading" className="display text-title">
+            Common questions
+          </h2>
+          <FaqList faqs={service.faqs} />
         </div>
       </section>
 

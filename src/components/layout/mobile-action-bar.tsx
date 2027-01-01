@@ -7,7 +7,7 @@ export function MobileActionBar() {
   const phone = phoneHref();
   const whatsapp = whatsappHref(WHATSAPP_GREETING);
   return (
-    <div className="on-dark fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-white/12 bg-navy px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] md:hidden">
+    <nav aria-label="Quick contact" className="on-dark fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-white/12 bg-navy px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] md:hidden print:hidden">
       {phone && (
         <ButtonLink href={phone} variant="outline-light" size="compact" className="flex-auto whitespace-nowrap">
           <Phone aria-hidden="true" className="size-4.5 shrink-0" />
@@ -23,6 +23,6 @@ export function MobileActionBar() {
       <ButtonLink href="/contact#enquiry" size="compact" className="flex-auto whitespace-nowrap">
         Get a quote
       </ButtonLink>
-    </div>
+    </nav>
   );
 }

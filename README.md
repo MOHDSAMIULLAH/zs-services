@@ -1,7 +1,7 @@
-# MEP and painting contractor website
+# Fire protection contractor website
 
-A Next.js website for an MEP, infrastructure and painting execution contractor in Delhi NCR that also works pan-India.
-It is built to bring in project enquiries, subcontracting work and vendor registrations.
+A Next.js website for ZS Services, a fire protection contractor in Delhi NCR that also works pan-India.
+It is built to bring in project enquiries, refilling and maintenance requests, and vendor registrations.
 
 ## Before you launch
 
@@ -14,8 +14,20 @@ It is built to bring in project enquiries, subcontracting work and vendor regist
    "qualified manpower". They came from the project brief and nobody has verified them.
 
 The owner stated three facts that are published as given: around 10 years of experience, pan-India service, and
-current work at NMRC, Vasant Kunj and Chhattisgarh. Before launch, check that a work order supports the NMRC wording
-and that you may name NMRC publicly. Edit the list in `src/content/current-work.ts`, and remove a site when it is finished.
+current work at NMRC, Vasant Kunj and Chhattisgarh. Edit the list in `src/content/current-work.ts`, and remove a site when it is finished.
+
+The mission, vision, strengths and milestones in `src/content/company.ts` come from the company profile. The owner
+confirmed on 31 December 2026 that work orders support the NMRC and NBCC entries and that both clients may be named.
+Client entries are in `src/content/current-work.ts` and `src/content/project-experience.ts`.
+
+Plumbing, MEP and painting appear only as past experience, in `src/content/project-experience.ts`. The six services on sale are all fire services.
+
+Refilling, hydrostatic testing, and pickup and delivery are offered on the owner's confirmation. Check which licences
+or registrations they need in each state you serve. The website claims none.
+
+The two guides in `src/content/guides.ts` are safety advice. They repeat Bureau of Indian Standards documents and link
+to them. Recheck them when IS 2189 or IS 2190 is revised. Refill and pressure test intervals are left out on purpose,
+because nobody has checked them against an official copy of IS 2190:2024.
 
 Do not publish certifications, client logos, government approvals, project counts or other client names unless you
 hold documents that prove them.
@@ -40,8 +52,9 @@ Open http://localhost:3000.
 | `npm start` | Serves the production build |
 | `npm run lint` | Checks code style and common mistakes |
 | `npm run typecheck` | Checks TypeScript types |
-| `npm test` | Runs the enquiry and helper tests |
+| `npm test` | Runs the enquiry, content and helper tests |
 | `npm run check:config` | Lists business details that are still placeholders |
+| `npm run build:profile` | Prints the company profile PDF. Run it after `npm run build` |
 
 ## Production build
 
@@ -62,10 +75,9 @@ Google Maps embed URL, social links and service locations. Change it there and t
 Until a value is real, its button is switched off and search engines receive no business data. The
 `LocalBusiness` structured data appears by itself once the name, phone, email, address and URL are all set.
 
-**Logo:** the site draws the ZS mark from `src/lib/brand-mark.ts`. Ready-made files for letterheads, WhatsApp and
-social profiles are in `brand/`. To use a different logo, put the file in `public/` and set
-`logo: { src: "/logo.svg", width: 180, height: 48 }`. It sits on a dark background, so use a light version. Then also
-replace `src/app/icon.svg`, `src/app/apple-icon.png` and the mark in `src/app/opengraph-image.tsx`.
+**Logo:** the header and footer use `public/logo.svg`, set in `src/config/site.ts`. It sits on a dark background, so
+it needs white lettering. Square icons use the ZS mark from `src/lib/brand-mark.ts`, which `src/app/icon.svg` repeats.
+Ready-made files for letterheads, WhatsApp and social profiles, and your original artwork, are in `brand/`.
 
 **Google Maps:** in Google Maps choose Share, then Embed a map. Copy only the `src` address of the iframe into
 `googleMapsEmbedUrl`. It must start with `https://www.google.com/`, because the security policy blocks other sources.
@@ -128,7 +140,7 @@ Use images at least 1600 pixels wide (2400 for `hero` and `pages`).
    {
      id: "unique-id",
      title: "Project title",
-     category: "HVAC Systems",
+     category: "Sprinkler Systems",
      image: importedPhoto,
      imageAlt: "What the photograph shows",
      location: "Area, city",
@@ -140,6 +152,28 @@ Use images at least 1600 pixels wide (2400 for `hero` and `pages`).
 4. Delete the sample entries as you go. The sample notice disappears when none are left.
 
 The first entry gets the large tile, so put your strongest project there.
+
+## Adding a service area page
+
+A city gets its own page only when you have confirmed work there. Add the city to `ServiceAreaSlug` and `serviceAreas`
+in `src/content/locations.ts`, then set `area` on its entry in `src/content/current-work.ts` or
+`src/content/project-experience.ts`. Pages that differ only in the city name can hurt search rankings.
+
+When the last site in an area finishes, move it to the past projects in `project-experience.ts`, so the page keeps its content.
+
+## Company profile PDF
+
+Visitors read `public/zs-services-company-profile.pdf` on the Portfolio page, or download it. It is printed from the `/company-profile` page, which uses
+the same content files as the website. After you change services, clients or contact details, update it:
+
+```bash
+npm run build
+npm run build:profile
+```
+
+This needs Google Chrome. If it is not found as `google-chrome`, set `CHROME_PATH`. Commit the new PDF and deploy again.
+
+The older profile PDFs are in `private/`, which git ignores. They list services you no longer offer, so do not publish them.
 
 ## Connecting a custom domain
 
@@ -157,7 +191,7 @@ The first entry gets the large tile, so put your strongest project there.
 | `src/app` | Pages, API route, sitemap, robots and social image |
 | `src/components` | Interface, grouped by area |
 | `src/config` | Business details and navigation |
-| `src/content` | Services, projects, industries, process and partnership copy |
+| `src/content` | Services, guides, FAQs, service areas, projects, experience, industries, company profile and enquiry copy |
 | `src/lib` | Enquiry rules, email delivery, links and SEO helpers |
 | `tests` | Automated tests |
 
@@ -168,7 +202,7 @@ not recorded, the link goes to the source file. Several were cropped or mirrored
 
 | File in `src/assets/images` | Photographer | Source |
 | --- | --- | --- |
-| `about/architecture.jpg` | Not recorded | https://images.unsplash.com/photo-1487958449943-2429e8be8625 |
+| `about/pump-technician.jpg` | Ali Mkumbwa | https://unsplash.com/photos/-jGxwyJ4NOI |
 | `hero/ceiling-services-installation.jpg` | Valentin Lacoste | https://unsplash.com/photos/5l991aLrCJ8 |
 | `industries/commercial-buildings.jpg` | Not recorded | https://images.unsplash.com/photo-1486406146926-c627a92ad1ab |
 | `industries/corporate-offices.jpg` | Not recorded | https://images.unsplash.com/photo-1497366811353-6870744d04b2 |
@@ -183,23 +217,19 @@ not recorded, the link goes to the source file. Several were cropped or mirrored
 | `pages/industries.jpg` | Not recorded | https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a |
 | `pages/projects.jpg` | Chris Gray | https://unsplash.com/photos/qDisWJ9RLHc |
 | `pages/services.jpg` | T K | https://unsplash.com/photos/9AxFJaNySB8 |
-| `projects/sample-commercial-painting-office.jpg` | Not recorded | https://images.unsplash.com/photo-1497366216548-37526070297c |
-| `projects/sample-electrical-cable-tray.jpg` | Wonderlane | https://unsplash.com/photos/al566xggq38 |
-| `projects/sample-electrical-switch-room.jpg` | NIKHIL SHAHU | https://unsplash.com/photos/s89Z5V0plTY |
-| `projects/sample-hvac-ducting.jpg` | Nopparuj Lamaikul | https://unsplash.com/photos/30fvyCPWNkQ |
-| `projects/sample-hvac-outdoor-units.jpg` | Viktor Lotarev | https://unsplash.com/photos/PqnP6UfzJ2E |
-| `projects/sample-industrial-floor-coating.jpg` | Ralphie Beluga | https://unsplash.com/photos/e8vcJKN_Yjk |
-| `projects/sample-interior-finishing.jpg` | Not recorded | https://images.unsplash.com/photo-1497366754035-f200968a6e72 |
-| `projects/sample-mep-plant-piping.jpg` | Crystal Kwok | https://unsplash.com/photos/mhUsz2ezlXQ |
-| `projects/sample-plumbing-plant-room.jpg` | Immo Wegmann | https://unsplash.com/photos/U0jpGKtMtWE |
-| `services/commercial-painting.jpg` | Andrew Itaga | https://unsplash.com/photos/rMVjOX8nm2U |
-| `services/electrical.jpg` | Toolmash Expo | https://unsplash.com/photos/PkHf7BUWbtk |
-| `services/industrial-painting.jpg` | Craftsman Concrete Floors | https://unsplash.com/photos/vp0ffQcBqJ0 |
-| `services/manpower.jpg` | Not recorded | https://images.unsplash.com/photo-1504307651254-35680f356dfd |
-| `services/mechanical-hvac.jpg` | Compagnons | https://unsplash.com/photos/yZmHFF-g-W0 |
-| `services/plumbing.jpg` | Clemens van Lay | https://unsplash.com/photos/RyCi_u4dimk |
-| `services/residential-exterior-painting.jpg` | Margo Evardson | https://unsplash.com/photos/msYoCkSB0-w |
+| `projects/sample-sprinkler-pipework.jpg` | Radek Sobczyk | https://unsplash.com/photos/ETgShag8Pxs |
 
-Three photographs come from Wikimedia Commons under licences that require a visible credit. The credits are shown on the
-Terms page and kept in `src/content/image-credits.ts`: `current-work/metro-platform.jpg`,
-`industries/metro-transit.jpg` and `services/fire-fighting.jpg`. Remove a credit only when you replace its photograph.
+Some photographs come from Wikimedia Commons under licences that require a visible credit. The credits are shown on the
+Terms page and kept in `src/content/image-credits.ts`. They cover `current-work/metro-platform.jpg`,
+`industries/metro-transit.jpg`, `projects/sample-metro-hose-reel.jpg` and every photograph in `services`. Remove a
+credit only when you replace its photograph.
+
+The pictures in `profile` are illustrations from the owner's own company profile.
+
+These photographs are CC0 and need no credit:
+
+| File in `src/assets/images` | Photographer | Source |
+| --- | --- | --- |
+| `projects/sample-manual-call-point.jpg` | Alina Kakshapati | https://wordpress.org/photos/photo/77168db8cb/ |
+| `projects/sample-yard-hydrant.jpg` | mujuonly | https://wordpress.org/photos/photo/3296835964/ |
+| `projects/sample-hose-rack.jpg` | Raysonho | https://commons.wikimedia.org/wiki/File:FireHose.JPG |

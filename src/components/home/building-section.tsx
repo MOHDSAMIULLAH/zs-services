@@ -1,9 +1,11 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { ServiceId } from "@/content/services";
 
 /* Drawing geometry, in viewBox units. Each storey runs from its slab top to the slab above. */
 const STOREY_TOPS = [160, 290, 420] as const;
 const SPRINKLER_OFFSETS = [185, 225, 265, 305, 405, 445, 485, 525] as const;
+const DETECTOR_OFFSETS = [200, 255, 420, 475, 524] as const;
+const FLOOR_LEVELS = [280, 410, 540, 642] as const;
 
 /** pathLength={1} lets one dash animation draw every shape, whatever its real length. */
 function Path({ d, className }: { readonly d: string; readonly className?: string }) {
@@ -16,6 +18,49 @@ function Box({ x, y, w, h, className }: { readonly x: number; readonly y: number
 
 function Circle({ x, y, r }: { readonly x: number; readonly y: number; readonly r: number }) {
   return <circle cx={x} cy={y} r={r} pathLength={1} />;
+}
+
+/** Gas nozzle with its spray. */
+function Discharge({ x, y }: { readonly x: number; readonly y: number }) {
+  return (
+    <>
+      <Path d={`M${x} ${y}v8`} />
+      <Path className="fill" d={`M${x} ${y + 8}l14 22h-28z`} />
+    </>
+  );
+}
+
+function ServerRack({ x, floor }: { readonly x: number; readonly floor: number }) {
+  return (
+    <>
+      <Box x={x} y={floor - 48} w={26} h={48} />
+      <Path d={`M${x + 5} ${floor - 36}h16M${x + 5} ${floor - 24}h16M${x + 5} ${floor - 12}h16`} />
+    </>
+  );
+}
+
+/** Wall-mounted extinguisher below its sign. */
+function Extinguisher({ x, floor }: { readonly x: number; readonly floor: number }) {
+  return (
+    <>
+      <Path className="fill" d={`M${x - 7} ${floor - 12}v-24q7 -9 14 0v24z`} />
+      <Path d={`M${x} ${floor - 41}v-6h9M${x + 9} ${floor - 47}q6 8 2 20`} />
+      <Box x={x - 8} y={floor - 72} w={16} h={15} />
+    </>
+  );
+}
+
+/** Van that collects extinguishers, with one on board. */
+function CollectionVan({ x, floor }: { readonly x: number; readonly floor: number }) {
+  return (
+    <>
+      <Path className="fill" d={`M${x} ${floor - 10}v-48h82v48z`} />
+      <Path d={`M${x + 82} ${floor - 46}h20l16 20v16h-36M${x + 88} ${floor - 40}h11l9 12h-20z`} />
+      <Path d={`M${x + 34} ${floor - 18}v-20q7 -9 14 0v20z`} />
+      <Circle x={x + 20} y={floor - 9} r={9} />
+      <Circle x={x + 96} y={floor - 9} r={9} />
+    </>
+  );
 }
 
 /** Scale figure, as architects add to a section to show human height. */
@@ -54,61 +99,6 @@ function BuildingShell() {
 }
 
 const layers: Readonly<Record<ServiceId, ReactNode>> = {
-  "mechanical-hvac": (
-    <>
-      {[420, 478].map((x) => (
-        <g key={x}>
-          <Box x={x} y={104} w={50} h={32} className="fill" />
-          <Circle x={x + 25} y={120} r={11} />
-        </g>
-      ))}
-      <Path d="M420 122H368V590" />
-      {STOREY_TOPS.map((top) => (
-        <g key={top}>
-          <Box x={174} y={top + 5} w={156} h={14} className="fill" />
-          <Box x={380} y={top + 5} w={156} h={14} className="fill" />
-          {[196, 290, 412, 506].map((x) => (
-            <Path key={x} d={`M${x - 6} ${top + 19}v9l-6 7h24l-6-7v-9`} />
-          ))}
-        </g>
-      ))}
-    </>
-  ),
-  electrical: (
-    <>
-      <Box x={176} y={580} w={66} h={62} className="fill" />
-      <Path d="M198 580v62M220 580v62M184 592h6M184 602h6M206 592h6M206 602h6M228 592h6M228 602h6" />
-      <Path d="M209 580V564H340V166" />
-      {STOREY_TOPS.map((top) => (
-        <g key={top}>
-          <Path d={`M340 ${top + 24}H170`} />
-          <Path d={`M340 ${top + 24}H544`} />
-          {[172, 226, 268, 388, 432, 480].map((x) => (
-            <Box key={x} x={x} y={top + 35} w={26} h={4} className="fill" />
-          ))}
-        </g>
-      ))}
-      <Path d="M340 564H640V424M612 424h56" />
-    </>
-  ),
-  plumbing: (
-    <>
-      <Box x={180} y={94} w={64} h={42} className="fill" />
-      <Path d="M186 106q8-6 16 0t16 0t16 0" />
-      <Path d="M244 126H348V626H300" />
-      <Circle x={288} y={626} r={12} />
-      <Path d="M276 626H252" />
-      <Box x={400} y={584} w={92} h={58} className="fill" />
-      <Path d="M348 632H400" />
-      {STOREY_TOPS.map((top) => (
-        <g key={top}>
-          <Path d={`M348 ${top + 92}H404v-6M396 ${top + 86}h20q0 12-10 12t-10-12`} />
-          <Path d={`M406 ${top + 98}v14H374`} />
-        </g>
-      ))}
-      <Path d="M374 270V670H30" />
-    </>
-  ),
   "fire-fighting": (
     <>
       <Path d="M358 612V164" />
@@ -127,55 +117,106 @@ const layers: Readonly<Record<ServiceId, ReactNode>> = {
       <Path d="M74 510h28M80 496q8-10 16 0" />
     </>
   ),
-  "commercial-painting": (
+  "fire-alarm": (
     <>
+      <Box x={504} y={466} w={24} h={34} className="fill" />
+      <Path d="M509 474h14M509 480h14" />
+      <Path d="M504 484H366V172" />
       {STOREY_TOPS.map((top) => (
         <g key={top}>
-          <Box x={159} y={top + 35} w={170} h={84} className="fill" />
-          <Box x={381} y={top + 35} w={170} h={84} className="fill" />
+          <Path d={`M366 ${top + 12}H176`} />
+          <Path d={`M366 ${top + 12}H536`} />
+          {DETECTOR_OFFSETS.map((x) => (
+            <Path key={x} className="fill" d={`M${x - 9} ${top + 12}h18q-2 10 -9 10t-9 -10z`} />
+          ))}
+          <Path d={`M316 ${top + 12}v56`} />
+          <Box x={310} y={top + 68} w={12} h={14} className="fill" />
+          <Path className="fill" d={`M384 ${top + 44}l12 -7v20l-12 -7z`} />
+          <Path d={`M401 ${top + 40}q5 7 0 14M407 ${top + 36}q9 11 0 22`} />
         </g>
       ))}
     </>
   ),
-  "industrial-painting": (
+  "fire-suppression": (
     <>
-      <Path className="fill" d="M561 433L640 403L719 433V531H561Z" />
-      <Box x={561} y={531} w={158} h={8} className="fill" />
-      <Path d="M600 531V417M680 531V417" />
-      <Box x={159} y={633} w={392} h={8} className="fill" />
+      {[176, 200, 224].map((x) => (
+        <Path key={x} className="fill" d={`M${x} 641v-40q9 -12 18 0v40z`} />
+      ))}
+      <Path d="M185 592V574H342M209 592V574M233 592V574" />
+      <Path d="M342 574V316M342 446H176M342 316H540" />
+      {[205, 255, 305].map((x) => (
+        <Discharge key={x} x={x} y={446} />
+      ))}
+      {[415, 465, 515].map((x) => (
+        <Discharge key={x} x={x} y={316} />
+      ))}
+      {[184, 222, 260, 298].map((x) => (
+        <ServerRack key={x} x={x} floor={539} />
+      ))}
+      {[396, 434, 472, 510].map((x) => (
+        <ServerRack key={x} x={x} floor={409} />
+      ))}
     </>
   ),
-  "residential-exterior-painting": (
+  "fire-extinguisher-supply": (
     <>
-      <Box x={142} y={130} w={16} h={410} className="fill" />
-      <Box x={552} y={130} w={16} h={300} className="fill" />
-      <Path d="M110 540V130M132 540V130" />
-      <Path d="M104 170H142M104 250H142M104 330H142M104 410H142M104 490H142" />
-      <Path d="M110 250L132 170M110 330L132 250M110 410L132 330M110 490L132 410" />
+      {FLOOR_LEVELS.map((floor) => (
+        <g key={floor}>
+          <Extinguisher x={310} floor={floor} />
+          <Extinguisher x={404} floor={floor} />
+        </g>
+      ))}
+      {STOREY_TOPS.map((top) => (
+        <g key={top}>
+          <Box x={340} y={top + 10} w={30} h={13} className="fill" />
+          <Path d={`M346 ${top + 16.5}h16l-5 -4M362 ${top + 16.5}l-5 4`} />
+          <Path className="fill" d={`M176 ${top + 24}h26v9h-26zM508 ${top + 24}h26v9h-26z`} />
+        </g>
+      ))}
+      <Extinguisher x={590} floor={539} />
+      <Extinguisher x={690} floor={539} />
     </>
   ),
-  "manpower-site-support": (
+  "fire-extinguisher-refilling": (
     <>
-      <Figure x={272} floor={280} />
-      <Figure x={452} floor={280} />
-      <Figure x={200} floor={410} />
-      <Figure x={516} floor={410} />
-      <Figure x={290} floor={540} />
-      <Figure x={430} floor={540} />
-      <Figure x={620} floor={531} />
-      <Figure x={660} floor={531} />
-      <Figure x={60} floor={540} />
-      <Figure x={268} floor={642} />
+      {FLOOR_LEVELS.map((floor) => (
+        <Extinguisher key={floor} x={404} floor={floor} />
+      ))}
+      <Path d="M404 628H352V172" />
+      <CollectionVan x={592} floor={539} />
+      <Path d="M424 520H540v-64h104v22M638 470l6 8l6 -8" />
+    </>
+  ),
+  "annual-maintenance": (
+    <>
+      {[
+        [262, 280],
+        [470, 410],
+        [262, 540],
+        [470, 642],
+        [640, 540],
+      ].map(([x, floor]) => (
+        <g key={`${x}-${floor}`}>
+          <Figure x={x} floor={floor} />
+          <Path className="fill" d={`M${x + 11} ${floor - 38}h13v17h-13z`} />
+          <Path d={`M${x + 14} ${floor - 33}h7M${x + 14} ${floor - 28}h7`} />
+        </g>
+      ))}
+      {[
+        [470, 220],
+        [250, 350],
+        [470, 480],
+        [250, 600],
+        [640, 440],
+      ].map(([x, y]) => (
+        <g key={`${x}-${y}`}>
+          <Circle x={x} y={y} r={17} />
+          <Path d={`M${x - 8} ${y}l6 7l11 -13`} />
+        </g>
+      ))}
     </>
   ),
 };
-
-const PAINTING_AND_SITE: ReadonlySet<ServiceId> = new Set<ServiceId>([
-  "commercial-painting",
-  "industrial-painting",
-  "residential-exterior-painting",
-  "manpower-site-support",
-]);
 
 const levelLabels = [
   { name: "Roof", y: 146 },
@@ -207,11 +248,6 @@ export function BuildingSection({ activeId, layerIds }: BuildingSectionProps) {
           key={id}
           className="drawing-layer"
           data-active={id === activeId}
-          style={
-            {
-              "--layer-color": PAINTING_AND_SITE.has(id) ? "var(--color-green)" : "var(--color-blue-glow)",
-            } as CSSProperties
-          }
         >
           {layers[id]}
         </g>

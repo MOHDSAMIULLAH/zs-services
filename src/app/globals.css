@@ -326,7 +326,7 @@
 }
 
 .drawing-layer[data-active="true"] {
-  color: var(--layer-color);
+  color: var(--color-blue-glow);
 }
 
 .drawing-layer[data-active="true"] :is(path, line, rect, circle, polyline) {
@@ -359,6 +359,34 @@
   from {
     clip-path: inset(0 0 100% 0);
   }
+}
+
+/* Plus that turns into a minus. It sits before the question, where the eye starts. */
+.faq > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq > summary::before {
+  content: "";
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transition: background-size 200ms var(--ease-out);
+}
+
+.faq[open] > summary::before {
+  background-size:
+    100% 2px,
+    2px 0;
 }
 
 .mobile-menu {
@@ -420,6 +448,7 @@
   }
 
   .mobile-menu,
+  .faq > summary::before,
   .photo-zoom,
   .sweep::before {
     transition: none;
@@ -429,5 +458,26 @@
   ::view-transition-new(*),
   ::view-transition-group(*) {
     animation-duration: 0s !important;
+  }
+}
+
+/* ---------- Printed company profile ---------- */
+
+@page profile {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  .profile-sheet {
+    page: profile;
+    width: 210mm;
+    height: 297mm;
+    break-after: page;
+    print-color-adjust: exact;
+  }
+
+  .profile-sheet:last-child {
+    break-after: auto;
   }
 }
