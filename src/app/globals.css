@@ -8,9 +8,9 @@
   /* Brand blue misses 4.5:1 for small text, so text uses a darker or lighter step of it. */
   --color-blue-ink: #1a5cc4;
   --color-blue-glow: #7eb0fb;
-  /* Same green as the logo. It is too light for text or icons on white, so use it with navy. */
-  --color-green: #3ee103;
-  --color-green-lift: #7bf04d;
+  /* Same green as the logo files. It is too light for text or icons on white, so use it with navy. */
+  --color-green: #7ac943;
+  --color-green-lift: #97d66b;
   --color-mist: #f3f5f7;
   --color-line: #d5dbe3;
   --color-slate: #4a5768;
@@ -470,8 +470,13 @@
 }
 
 @media print {
+  /* Set on the body as well: if only the sheets ask for A4, Chrome sometimes prints a blank Letter page first. */
+  body:has(.profile-sheet),
   .profile-sheet {
     page: profile;
+  }
+
+  .profile-sheet {
     width: 210mm;
     height: 297mm;
     break-after: page;

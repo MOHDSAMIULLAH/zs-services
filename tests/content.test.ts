@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import nextConfig from "../next.config";
 import { mainNavigation } from "@/config/navigation";
@@ -104,8 +104,13 @@ describe("projects", () => {
   });
 });
 
-it("company profile download exists", () => {
-  expect(existsSync(`public${companyProfilePath}`)).toBe(true);
+it("company profile download has eight A4 pages and no blank Letter page", () => {
+  const pdf = readFileSync(`public${companyProfilePath}`, "latin1");
+  const pageSizes = [...pdf.matchAll(/\/MediaBox ?\[0 0 ([\d.]+) ([\d.]+)\]/g)].map(([, width, height]) => [
+    Math.round(Number(width)),
+    Math.round(Number(height)),
+  ]);
+  expect(pageSizes).toEqual(Array.from({ length: 8 }, () => [595, 842]));
 });
 
 describe("portfolio", () => {
