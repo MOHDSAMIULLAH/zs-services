@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Service Areas in Delhi NCR",
   description:
-    "Fire protection works, extinguisher refilling and maintenance contracts in Noida, Greater Noida, Delhi, Ghaziabad, Gurugram and Faridabad, and pan-India.",
+    "MEP, fire fighting and HVAC works, and extinguisher refilling, in Noida, Greater Noida, Delhi, Ghaziabad, Gurugram and Faridabad, and pan-India.",
   path: "/locations",
 });
 

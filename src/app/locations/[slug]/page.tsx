@@ -28,7 +28,7 @@ export default async function ServiceAreaPage({ params }: ServiceAreaPageProps) 
   return (
     <>
       <PageHero
-        title={`Fire protection in ${name}`}
+        title={`MEP, fire and HVAC works in ${name}`}
         intro={intro}
         image={areaImage}
         trail={[

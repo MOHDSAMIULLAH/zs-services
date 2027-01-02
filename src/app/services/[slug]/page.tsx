@@ -63,7 +63,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
             <p className="mt-5 max-w-[52ch] text-lead text-slate">{service.overview}</p>
             <p className="mt-5 max-w-[52ch] text-slate">
               Available in {locationNames}
-              {service.group === "systems" ? ", and for projects in other states across India." : "."}
+              {service.isPanIndia ? ", and for projects in other states across India." : "."}
             </p>
           </div>
           <RevealGroup as="dl" className="border-t border-navy">

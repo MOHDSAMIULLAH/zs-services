@@ -54,8 +54,8 @@ export function ServicesSection() {
               Our services
             </h2>
             <p className="mt-4 max-w-[56ch] text-lead text-haze">
-              One building, many ways to protect it. Pick a service to see where it works, from the basement pump
-              room to the top floor.
+              From plumbing and power to fire fighting and air conditioning. Pick a service to see where it works in a
+              building, from the basement pump room to the roof.
             </p>
           </div>
           <Link

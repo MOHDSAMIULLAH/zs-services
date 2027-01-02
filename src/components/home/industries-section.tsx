@@ -9,7 +9,7 @@ export function IndustriesSection() {
           Industries we serve
         </h2>
         <p className="mt-4 max-w-[52ch] text-lead text-haze">
-          Each type of building asks something different of its fire protection.
+          Each type of building asks something different of its services.
         </p>
       </div>
       <IndustryRail industries={industries} />

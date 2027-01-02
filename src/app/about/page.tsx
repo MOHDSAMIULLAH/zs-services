@@ -11,9 +11,9 @@ import { PageHero } from "@/components/ui/page-hero";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Our Fire Protection Company",
+  title: "About Our MEP, Fire & HVAC Company",
   description:
-    "Our mission, vision and strengths as a fire protection contractor in Delhi NCR and pan-India, with around 10 years of experience and skilled site teams.",
+    "Our mission, vision and strengths as an MEP, fire fighting and HVAC contractor in Delhi NCR and pan-India, with around 10 years of experience.",
   path: "/about",
 });
 
@@ -22,7 +22,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="An execution team for your next project"
-        intro="We plan, staff and execute fire protection work for builders, developers, consultants and main contractors across Delhi NCR and pan-India."
+        intro="We plan, staff and execute MEP, fire fighting and HVAC works for builders, developers, consultants and main contractors across Delhi NCR and pan-India."
         image={aboutImage}
         trail={[{ label: "About Us", href: "/about" }]}
       >

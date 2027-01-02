@@ -12,7 +12,7 @@ export const requirementTemplates: Partial<Readonly<Record<RequirementType, stri
     "Pickup address:",
   ].join("\n"),
   "Annual Maintenance Contract": [
-    "Fire systems installed:",
+    "Systems to cover (MEP, fire, HVAC):",
     "Type of building and number of floors:",
     "Last service date:",
     "Current maintenance contractor, if any:",

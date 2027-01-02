@@ -138,6 +138,13 @@
     24px 24px;
 }
 
+/* Quiet dots that fade out towards the left, where the large figure sits. */
+@utility dot-field {
+  background-image: radial-gradient(var(--color-line) 2px, transparent 2.5px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(to left, rgb(0 0 0 / 0.7), transparent 65%);
+}
+
 /* Buttons fill from the left on hover, like a level being topped up. */
 @utility sweep {
   position: relative;

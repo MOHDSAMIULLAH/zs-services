@@ -63,6 +63,16 @@ function CollectionVan({ x, floor }: { readonly x: number; readonly floor: numbe
   );
 }
 
+/** Air outlet in a ceiling duct, with the air falling from it. */
+function Diffuser({ x, y }: { readonly x: number; readonly y: number }) {
+  return (
+    <>
+      <Path className="fill" d={`M${x - 9} ${y}h18l6 8h-30z`} />
+      <Path d={`M${x - 8} ${y + 15}v12M${x} ${y + 15}v18M${x + 8} ${y + 15}v12`} />
+    </>
+  );
+}
+
 /** Scale figure, as architects add to a section to show human height. */
 function Figure({ x, floor }: { readonly x: number; readonly floor: number }) {
   return (
@@ -99,6 +109,32 @@ function BuildingShell() {
 }
 
 const layers: Readonly<Record<ServiceId, ReactNode>> = {
+  mep: (
+    <>
+      <Box x={404} y={106} w={66} h={44} className="fill" />
+      <Path d="M410 120h54M404 134H344V612" />
+      <Path d="M366 172V630H150" />
+      {STOREY_TOPS.map((top) => (
+        <g key={top}>
+          <Path d={`M344 ${top + 62}H230v14h-10v6`} />
+          <Path className="fill" d={`M202 ${top + 86}h36l-7 14h-22z`} />
+          <Path d={`M220 ${top + 100}v11H366`} />
+          <Path d={`M516 ${top + 16}H392`} />
+          {[412, 452, 492].map((x) => (
+            <g key={x}>
+              <Path d={`M${x} ${top + 16}v14`} />
+              <Box x={x - 13} y={top + 30} w={26} h={7} className="fill" />
+            </g>
+          ))}
+        </g>
+      ))}
+      <Box x={498} y={576} w={36} h={66} className="fill" />
+      <Path d="M505 590h22M505 602h22M516 576V176" />
+      <Box x={186} y={584} w={72} h={36} className="fill" />
+      <Path d="M258 612H290M314 612H344" />
+      <Circle x={302} y={612} r={12} />
+    </>
+  ),
   "fire-fighting": (
     <>
       <Path d="M358 612V164" />
@@ -214,6 +250,30 @@ const layers: Readonly<Record<ServiceId, ReactNode>> = {
           <Path d={`M${x - 8} ${y}l6 7l11 -13`} />
         </g>
       ))}
+    </>
+  ),
+  hvac: (
+    <>
+      {[396, 470].map((x) => (
+        <g key={x}>
+          <Box x={x} y={104} w={62} h={46} className="fill" />
+          <Circle x={x + 31} y={127} r={15} />
+          <Path d={`M${x + 20} 127h22M${x + 31} 116v22`} />
+        </g>
+      ))}
+      <Path d="M396 120H344V446M396 138H366V446" />
+      {STOREY_TOPS.map((top) => (
+        <g key={top}>
+          <Box x={178} y={top + 10} w={166} h={16} className="fill" />
+          <Box x={366} y={top + 10} w={168} h={16} className="fill" />
+          {[204, 256, 308, 400, 452, 504].map((x) => (
+            <Diffuser key={x} x={x} y={top + 26} />
+          ))}
+        </g>
+      ))}
+      <Box x={178} y={562} w={300} h={16} className="fill" />
+      <Circle x={500} y={570} r={20} />
+      <Path d="M486 570h28M500 556v28M520 570H640V500M632 510l8 -12l8 12" />
     </>
   ),
 };

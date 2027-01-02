@@ -10,7 +10,7 @@ import { formatAddress } from "@/config/placeholders";
 import { siteConfig } from "@/config/site";
 import { milestones, mission, strengths, vision, workProcess } from "@/content/company";
 import { projectExperience, workExperience } from "@/content/project-experience";
-import { serviceGroupTitles, servicesInGroup, type ServiceGroup } from "@/content/services";
+import { services, type Service } from "@/content/services";
 import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -18,7 +18,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Company Profile",
-    description: "Services, milestones and project experience of a fire protection contractor in Delhi NCR.",
+    description: "Services, milestones and project experience of an MEP, fire fighting and HVAC contractor in Delhi NCR.",
     path: "/company-profile",
   }),
   robots: { index: false },
@@ -68,16 +68,25 @@ function DashItem({ children }: { readonly children: ReactNode }) {
 
 const titleClasses = "subhead text-[2.1rem] leading-tight";
 const bodyClasses = "px-10 py-12 sm:px-16";
+/** What fits on one A4 page beside a banner. Two sheets hold the whole list. */
+const SERVICES_PER_SHEET = 4;
 
-function ServicesSheet({ page, group, image }: { readonly page: number; readonly group: ServiceGroup; readonly image: StaticImageData }) {
+type ServicesSheetProps = {
+  readonly page: number;
+  readonly title: string;
+  readonly items: readonly Service[];
+  readonly image: StaticImageData;
+};
+
+function ServicesSheet({ page, title, items, image }: ServicesSheetProps) {
   return (
     <Sheet page={page}>
-      <Banner image={image} className="h-64" />
-      <div className={cn(bodyClasses, "pt-9 pb-6")}>
-        <h2 className={titleClasses}>{serviceGroupTitles[group]}</h2>
+      <Banner image={image} className="h-28" />
+      <div className={cn(bodyClasses, "pt-7 pb-4")}>
+        <h2 className={titleClasses}>{title}</h2>
         <ul className="mt-5">
-          {servicesInGroup(group).map(({ id, name, summary, scope }) => (
-            <li key={id} className="grid gap-x-10 gap-y-3 border-t border-line py-5 sm:grid-cols-2">
+          {items.map(({ id, name, summary, scope }) => (
+            <li key={id} className="grid gap-x-10 gap-y-3 border-t border-line py-3 sm:grid-cols-2">
               <div>
                 <h3 className="subhead text-xl">{name}</h3>
                 <p className="mt-1.5 text-[0.95rem] leading-normal text-slate">{summary}</p>
@@ -113,8 +122,7 @@ export default function CompanyProfilePage() {
           <Image src={src} width={width} height={height} alt={siteConfig.name} loading="eager" className="h-24 w-auto" />
           <h1 className="subhead mt-10 text-[2.1rem] leading-tight">Company profile</h1>
           <p className="mt-3 max-w-[44ch] text-lg text-haze">
-            Fire protection systems, extinguisher services and annual maintenance for infrastructure, commercial,
-            residential and industrial projects.
+            MEP, fire fighting and HVAC works for infrastructure, commercial, residential and industrial projects.
           </p>
         </div>
       </Sheet>
@@ -124,7 +132,7 @@ export default function CompanyProfilePage() {
         <div className={bodyClasses}>
           <h2 className={titleClasses}>About {siteConfig.name}</h2>
           <p className="mt-5 text-xl leading-relaxed">
-            We install and maintain fire protection systems for infrastructure, commercial, residential and industrial
+            We carry out MEP, fire fighting and HVAC works for infrastructure, commercial, residential and industrial
             projects across Delhi NCR and pan-India.
           </p>
           <div className="mt-9 grid gap-x-10 gap-y-7 border-t border-navy pt-7 sm:grid-cols-2">
@@ -136,7 +144,7 @@ export default function CompanyProfilePage() {
               <h3 className="subhead text-xl">Our experience</h3>
               <p className="mt-2 text-slate">
                 Around 10 years of practical experience in site execution, project coordination, technical supervision and
-                installation, including plumbing and MEP works.
+                installation.
               </p>
             </div>
           </div>
@@ -190,8 +198,8 @@ export default function CompanyProfilePage() {
         </div>
       </Sheet>
 
-      <ServicesSheet page={5} group="systems" image={sprinklersImage} />
-      <ServicesSheet page={6} group="upkeep" image={hoseReelImage} />
+      <ServicesSheet page={5} title="Our services" items={services.slice(0, SERVICES_PER_SHEET)} image={sprinklersImage} />
+      <ServicesSheet page={6} title="Our services, continued" items={services.slice(SERVICES_PER_SHEET)} image={hoseReelImage} />
 
       <Sheet page={7}>
         <div className={cn(bodyClasses, "pt-12 pb-6")}>

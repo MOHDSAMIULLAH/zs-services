@@ -17,9 +17,9 @@ import { enquiryPathForRequirement } from "@/lib/enquiry/links";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Fire Protection & Maintenance Services",
+  title: "MEP, Fire Fighting & HVAC Services",
   description:
-    "Fire fighting, fire detection and alarm, gas suppression, fire extinguisher supply and refilling, and annual maintenance contracts across Noida and Delhi NCR.",
+    "MEP works, fire fighting, fire alarm, gas suppression, extinguisher supply and refilling, HVAC works and yearly AMC across Noida and Delhi NCR.",
   path: "/services",
 });
 
@@ -65,8 +65,8 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        title="Fire protection, installed and maintained"
-        intro="Take one system or the complete fire package, then keep it working with refilling and a maintenance contract."
+        title="MEP, fire fighting and HVAC works"
+        intro="Take one trade or the complete package. We install to your drawings, then test and hand over."
         image={servicesImage}
         trail={[{ label: "Services", href: "/services" }]}
       >

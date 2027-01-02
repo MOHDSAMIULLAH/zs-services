@@ -33,16 +33,16 @@ const companyProfileHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
 ];
 
-/** Pages that were published before the service list changed. */
-const retiredServicePaths = [
-  "/services/commercial-painting",
-  "/services/industrial-painting",
-  "/services/residential-exterior-painting",
-  "/services/electrical",
-  "/services/manpower-site-support",
-  "/services/plumbing",
-  "/services/mechanical-hvac",
-];
+/** Pages that were published before the service list changed, and where each one leads now. */
+const retiredServicePaths = {
+  "/services/plumbing": "/services/mep",
+  "/services/electrical": "/services/mep",
+  "/services/mechanical-hvac": "/services/hvac",
+  "/services/commercial-painting": "/services",
+  "/services/industrial-painting": "/services",
+  "/services/residential-exterior-painting": "/services",
+  "/services/manpower-site-support": "/services",
+} as const;
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -62,7 +62,7 @@ const nextConfig: NextConfig = {
     },
   },
   redirects: async () =>
-    retiredServicePaths.map((source) => ({ source, destination: "/services", permanent: true })),
+    Object.entries(retiredServicePaths).map(([source, destination]) => ({ source, destination, permanent: true })),
   headers: async () => [
     { source: "/:path*", headers: securityHeaders },
     // The last matching rule wins, so this exception stays below the general one.

@@ -27,14 +27,14 @@ export const projectExperience: readonly ProjectExperience[] = [
   ...pastProjects,
 ];
 
-/** Work the team has done before. It is wider than what is on sale now, which is in services.ts. */
+/** Kinds of work in the owner's company profile: MEP first, then fire, then HVAC, then supporting work. */
 export const workExperience: readonly string[] = [
-  "Fire fighting systems, including hydrant and sprinkler systems",
-  "Fire alarm systems",
   "Plumbing and drainage systems",
-  "HVAC and ventilation systems",
   "Electrical installation works",
   "MS and GI pipe fabrication and erection",
+  "Fire fighting systems, including hydrant and sprinkler systems",
+  "Fire alarm systems",
+  "HVAC and ventilation systems",
   "BOQ preparation and quantity estimation",
   "Material supply and installation",
   "Testing, commissioning and maintenance",

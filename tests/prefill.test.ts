@@ -15,12 +15,14 @@ describe("enquiry prefill", () => {
 
   it("leaves the details empty for a requirement without a template", () => {
     expect(fromQuery("requirement=Fire+Fighting")).toEqual({ requirement: "Fire Fighting", opening: "" });
+    expect(fromQuery("requirement=MEP+Works")).toEqual({ requirement: "MEP Works", opening: "" });
+    expect(fromQuery("requirement=HVAC+Works")).toEqual({ requirement: "HVAC Works", opening: "" });
   });
 
   it("reads topics, and ignores unknown or retired values", () => {
     expect(fromQuery("topic=maintenance")).toEqual(enquiryTopics.maintenance);
     expect(fromQuery("topic=toString")).toBeNull();
-    expect(fromQuery("requirement=HVAC")).toBeNull();
+    expect(fromQuery("requirement=Commercial+Painting")).toBeNull();
     expect(fromQuery("")).toBeNull();
   });
 

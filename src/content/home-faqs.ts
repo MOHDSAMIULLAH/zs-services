@@ -6,8 +6,8 @@ export const homeFaqs: readonly Faq[] = [
     answer: "Noida, Greater Noida, Delhi, Ghaziabad, Gurugram and Faridabad. We also take on projects in other states across India.",
   },
   {
-    question: "Do you take a single system or the full fire package?",
-    answer: "Both. You can give us one system, such as the sprinklers, or the hydrant, sprinkler, alarm and gas suppression works together.",
+    question: "Do you take a single trade or the full package?",
+    answer: "Both. You can give us one trade, such as plumbing or fire fighting, or the MEP, fire fighting and HVAC works together.",
   },
   {
     question: "What should I send for a quotation?",
@@ -15,7 +15,7 @@ export const homeFaqs: readonly Faq[] = [
   },
   {
     question: "Do you look after systems once they are installed?",
-    answer: "Yes. Our annual maintenance contracts cover scheduled inspection, testing and preventive servicing. Refills, spare parts and repairs are quoted separately.",
+    answer: "Yes. Our annual maintenance contracts for MEP, fire and HVAC systems cover scheduled inspection, testing and preventive servicing. Refills, spare parts and repairs are quoted separately.",
   },
   {
     question: "Do you collect extinguishers for refilling?",

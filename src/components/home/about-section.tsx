@@ -22,9 +22,9 @@ export function AboutSection() {
           </h2>
           <div className="mt-7 max-w-[62ch] space-y-4 text-lead text-slate">
             <p>
-              We install and maintain fire protection systems for infrastructure, commercial, residential and
+              We carry out MEP, fire fighting and HVAC works for infrastructure, commercial, residential and
               industrial projects. Behind that are around 10 years of practical experience in site execution,
-              project coordination and technical supervision, including plumbing and MEP works.
+              project coordination and technical supervision.
             </p>
             <p>
               We work towards building long-term associations with builders, developers, architects, consultants,

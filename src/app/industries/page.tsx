@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Industries We Serve in Delhi NCR",
   description:
-    "Fire protection for commercial buildings, housing, hospitals, schools, offices, malls, factories and infrastructure projects in Delhi NCR.",
+    "MEP, fire fighting and HVAC works for commercial buildings, housing, hospitals, schools, offices, malls, factories and infrastructure projects in Delhi NCR.",
   path: "/industries",
 });
 
@@ -20,7 +20,7 @@ export default function IndustriesPage() {
     <>
       <PageHero
         title="Services shaped to the building"
-        intro="A hospital, a mall and a factory ask for very different things from their fire systems. Here is what tends to matter in each."
+        intro="A hospital, a mall and a factory ask for very different things from their building services. Here is what tends to matter in each."
         image={industriesImage}
         trail={[{ label: "Industries", href: "/industries" }]}
       >

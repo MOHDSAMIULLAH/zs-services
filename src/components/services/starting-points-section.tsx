@@ -9,7 +9,7 @@ export function StartingPointsSection() {
         <h2 id="starting-heading" className="display text-title">
           Not sure where to start?
         </h2>
-        <ul className="mt-10 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
           {startingPoints.map(({ situation, advice, serviceId }) => (
             <li key={situation} className="border-r border-b border-line">
               <Link

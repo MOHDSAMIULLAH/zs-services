@@ -33,9 +33,9 @@ export function ProjectExperienceSection() {
             ))}
           </ul>
           <p className="mt-6 text-slate">
-            This is our past experience. For what we offer today, see{" "}
+            For what we offer today, see{" "}
             <Link href="/services" className="font-semibold text-blue-ink underline underline-offset-4">
-              our fire protection services
+              our services
             </Link>
             .
           </p>

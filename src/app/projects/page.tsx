@@ -10,9 +10,9 @@ import { projects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Fire Fighting Project Experience",
+  title: "MEP & Fire Fighting Project Experience",
   description:
-    "Our project experience in fire fighting, plumbing and MEP works, and the fire protection systems we install across Delhi NCR and pan-India.",
+    "Our project experience in MEP, fire fighting and HVAC works, and the systems we install across Delhi NCR and pan-India.",
   path: "/projects",
 });
 
@@ -21,7 +21,7 @@ export default function ProjectsPage() {
     <>
       <PageHero
         title="The work, by system"
-        intro="See where we have worked and the kinds of fire protection work we take on, then tell us what your project needs."
+        intro="See where we have worked and the kinds of MEP, fire fighting and HVAC work we take on, then tell us what your project needs."
         image={projectsImage}
         trail={[{ label: "Projects", href: "/projects" }]}
       >

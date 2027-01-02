@@ -50,8 +50,8 @@ export function SiteFooter() {
             <Logo />
           </Link>
           <p className="mt-5 max-w-[34ch]">
-            Fire protection systems, refilling and maintenance for builders, developers, consultants and contractors across
-            Delhi NCR and pan-India.
+            MEP, fire fighting and HVAC works for builders, developers, consultants and contractors across Delhi NCR and
+            pan-India.
           </p>
           <ButtonLink
             href={whatsapp ?? "/contact#enquiry"}

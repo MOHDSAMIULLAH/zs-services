@@ -49,7 +49,7 @@ export const partnerReasons: readonly IconPoint[] = [
   { icon: Users, title: "Skilled & Dedicated Manpower", detail: "Crews are assigned by trade and stay with the scope they start." },
   { icon: ClipboardCheck, title: "Quality-Focused Work", detail: "Checks happen at each stage, not only at the end." },
   { icon: CalendarClock, title: "Timely Project Coordination", detail: "Dependencies are raised early, before they hold up the next trade." },
-  { icon: Layers, title: "Flexible Project-Based Solutions", detail: "The complete fire package, a single system or a maintenance contract." },
+  { icon: Layers, title: "Flexible Project-Based Solutions", detail: "The complete MEP package, a single system or a maintenance contract." },
   { icon: MapPin, title: "Delhi NCR & Pan-India Coverage", detail: "Noida, Delhi and neighbouring cities, plus projects in other states." },
   { icon: HardHat, title: "Professional Site Management", detail: "Supervised work, clear reporting and tidy work areas." },
   { icon: Handshake, title: "Long-Term Business Partnerships", detail: "We aim to be on your next project, not only this one." },

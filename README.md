@@ -1,6 +1,6 @@
-# Fire protection contractor website
+# MEP, fire fighting and HVAC contractor website
 
-A Next.js website for ZS Services, a fire protection contractor in Delhi NCR that also works pan-India.
+A Next.js website for ZS Services, an MEP, fire fighting and HVAC contractor in Delhi NCR that also works pan-India.
 It is built to bring in project enquiries, refilling and maintenance requests, and vendor registrations.
 
 ## Before you launch
@@ -20,7 +20,11 @@ The mission, vision, strengths and milestones in `src/content/company.ts` come f
 confirmed on 31 December 2026 that work orders support the NMRC and NBCC entries and that both clients may be named.
 Client entries are in `src/content/current-work.ts` and `src/content/project-experience.ts`.
 
-Plumbing, MEP and painting appear only as past experience, in `src/content/project-experience.ts`. The six services on sale are all fire services.
+The services are always presented in the owner's order: MEP, then fire fighting, then HVAC. The list is in `src/content/services.ts`.
+Fire fighting covers five pages, and annual maintenance covers MEP, fire and HVAC. Painting appears only as past experience, in `src/content/project-experience.ts`.
+
+MEP includes electrical installation. Check which electrical contractor licence you need in each state you serve. The
+website claims none.
 
 Refilling, hydrostatic testing, and pickup and delivery are offered on the owner's confirmation. Check which licences
 or registrations they need in each state you serve. The website claims none.
@@ -173,7 +177,7 @@ npm run build:profile
 
 This needs Google Chrome. If it is not found as `google-chrome`, set `CHROME_PATH`. Commit the new PDF and deploy again.
 
-The older profile PDFs are in `private/`, which git ignores. They list services you no longer offer, so do not publish them.
+The older profile PDFs are in `private/`, which git ignores. They list work you do not offer on the website, and one holds an internal note, so do not publish them.
 
 ## Connecting a custom domain
 
@@ -217,11 +221,16 @@ not recorded, the link goes to the source file. Several were cropped or mirrored
 | `pages/industries.jpg` | Not recorded | https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a |
 | `pages/projects.jpg` | Chris Gray | https://unsplash.com/photos/qDisWJ9RLHc |
 | `pages/services.jpg` | T K | https://unsplash.com/photos/9AxFJaNySB8 |
+| `projects/sample-hvac-outdoor-units.jpg` | Viktor Lotarev | https://unsplash.com/photos/PqnP6UfzJ2E |
+| `projects/sample-mep-plant-piping.jpg` | Crystal Kwok | https://unsplash.com/photos/mhUsz2ezlXQ |
+| `projects/sample-plumbing-plant-room.jpg` | Immo Wegmann | https://unsplash.com/photos/U0jpGKtMtWE |
 | `projects/sample-sprinkler-pipework.jpg` | Radek Sobczyk | https://unsplash.com/photos/ETgShag8Pxs |
+| `services/hvac.jpg` | Compagnons | https://unsplash.com/photos/yZmHFF-g-W0 |
+| `services/mep.jpg` | Clemens van Lay | https://unsplash.com/photos/RyCi_u4dimk |
 
 Some photographs come from Wikimedia Commons under licences that require a visible credit. The credits are shown on the
 Terms page and kept in `src/content/image-credits.ts`. They cover `current-work/metro-platform.jpg`,
-`industries/metro-transit.jpg`, `projects/sample-metro-hose-reel.jpg` and every photograph in `services`. Remove a
+`industries/metro-transit.jpg`, `projects/sample-metro-hose-reel.jpg` and the fire photographs in `services`. Remove a
 credit only when you replace its photograph.
 
 The pictures in `profile` are illustrations from the owner's own company profile.

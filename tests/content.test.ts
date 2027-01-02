@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import nextConfig from "../next.config";
 import { mainNavigation } from "@/config/navigation";
-import { companyProfilePath, serviceLocations } from "@/config/site";
+import { companyProfilePath, serviceLocations, siteConfig } from "@/config/site";
+import { requirementTemplates } from "@/content/enquiry-templates";
 import { serviceGuides } from "@/content/guides";
 import { findServiceArea, serviceAreaPath, serviceAreas } from "@/content/locations";
 import { projectExperience, workExperience } from "@/content/project-experience";
@@ -11,22 +12,38 @@ import { SERVICE_GROUPS, servicePath, services, servicesInGroup } from "@/conten
 import { startingPoints } from "@/content/starting-points";
 import { REQUIREMENT_TYPES } from "@/lib/enquiry/schema";
 
-const REMOVED_SERVICES = /paint|epoxy|coating|plumb|drainage|hvac|air condition|\bnoc\b|audit|labour contract/i;
+const REMOVED_SERVICES = /paint|epoxy|coating|\bnoc\b|audit|labour contract/i;
 
 describe("services", () => {
-  it("are the six the owner confirmed, led by fire fighting", () => {
+  it("are the eight the owner confirmed: MEP first, then the fire services, HVAC, and maintenance across all three", () => {
+    expect(SERVICE_GROUPS).toEqual(["mep", "fire", "hvac", "amc"]);
     expect(services.map(({ id }) => id)).toEqual([
+      "mep",
       "fire-fighting",
       "fire-alarm",
       "fire-suppression",
       "fire-extinguisher-supply",
       "fire-extinguisher-refilling",
+      "hvac",
       "annual-maintenance",
     ]);
   });
 
+  it("offer yearly maintenance for MEP, fire and HVAC systems", () => {
+    const amc = services.find(({ id }) => id === "annual-maintenance");
+    for (const text of [amc?.summary, amc?.seo.description, requirementTemplates["Annual Maintenance Contract"]]) {
+      expect(text).toMatch(/MEP/);
+      expect(text).toMatch(/fire/i);
+      expect(text).toMatch(/HVAC/);
+    }
+  });
+
+  it("keep the same order in the enquiry form", () => {
+    expect(REQUIREMENT_TYPES).toEqual([...services.map(({ requirement }) => requirement), "Other"]);
+  });
+
   it("all belong to a group shown on the Services page", () => {
-    expect(SERVICE_GROUPS.flatMap((group) => servicesInGroup(group))).toHaveLength(services.length);
+    expect(SERVICE_GROUPS.flatMap((group) => servicesInGroup(group))).toEqual(services);
   });
 
   it("no longer offer anything that was removed, in the copy or in the enquiry form", () => {
@@ -39,13 +56,21 @@ describe("services", () => {
     for (const { faqs } of services) expect(faqs.length).toBeGreaterThanOrEqual(3);
   });
 
-  it("send retired service pages to the service list, and never redirect a live one", async () => {
+  it("send retired pages to the service that replaced them or to the list, and never redirect a live one", async () => {
     const redirects = (await nextConfig.redirects?.()) ?? [];
     const livePaths = new Set(services.map(({ id }) => servicePath(id)));
-    expect(redirects).toHaveLength(7);
+    expect(Object.fromEntries(redirects.map(({ source, destination }) => [source, destination]))).toEqual({
+      "/services/plumbing": "/services/mep",
+      "/services/electrical": "/services/mep",
+      "/services/mechanical-hvac": "/services/hvac",
+      "/services/commercial-painting": "/services",
+      "/services/industrial-painting": "/services",
+      "/services/residential-exterior-painting": "/services",
+      "/services/manpower-site-support": "/services",
+    });
     for (const { source, destination } of redirects) {
       expect(livePaths.has(source)).toBe(false);
-      expect(destination).toBe("/services");
+      expect(destination === "/services" || livePaths.has(destination)).toBe(true);
     }
   });
 
@@ -130,4 +155,12 @@ describe("portfolio", () => {
     // Next.js lets the last matching rule win, so the exception has to come after the general rule.
     expect(rules.at(-1)?.source).toBe(companyProfilePath);
   });
+});
+
+it("shows the office on an embedded Google map that the security policy allows", async () => {
+  const url = new URL(siteConfig.googleMapsEmbedUrl);
+  expect(url.origin + url.pathname).toBe("https://www.google.com/maps/embed");
+  const rules = (await nextConfig.headers?.()) ?? [];
+  const policy = rules[0]?.headers.find((header) => header.key === "Content-Security-Policy")?.value;
+  expect(policy).toContain(`frame-src 'self' ${url.origin}`);
 });

@@ -25,8 +25,8 @@ export const serviceAreas: readonly ServiceArea[] = [
       "Metro work means tight access, other trades in the same space and a fixed programme. We bring the same planning to offices, factories and housing societies across the city.",
     localWork: localWorkIn("noida"),
     seo: {
-      title: "Fire Protection Services in Noida",
-      description: "Fire fighting, fire alarm and gas suppression works, extinguisher refilling with pickup, and fire safety AMC in Noida, from a team now working at NMRC.",
+      title: "MEP, Fire & HVAC Contractor in Noida",
+      description: "MEP works, fire fighting, fire alarm and HVAC in Noida, with extinguisher refilling and yearly AMC, from a team now working at NMRC.",
     },
   },
   {
@@ -37,8 +37,8 @@ export const serviceAreas: readonly ServiceArea[] = [
       "Being based in the city makes site inspections, extinguisher pickup and maintenance visits simpler to arrange for offices, institutions and housing societies.",
     localWork: localWorkIn("delhi"),
     seo: {
-      title: "Fire Protection Services in Delhi",
-      description: "Delhi-based fire protection contractor in Okhla: fire fighting, fire alarm and gas suppression works, extinguisher refilling with pickup, and fire safety AMC.",
+      title: "MEP, Fire & HVAC Contractor in Delhi",
+      description: "Delhi-based contractor in Okhla for MEP works, fire fighting, fire alarm and HVAC, with extinguisher refilling and yearly AMC.",
     },
   },
 ];

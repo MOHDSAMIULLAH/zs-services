@@ -9,7 +9,12 @@ export type StartingPoint = {
 const allStartingPoints: readonly StartingPoint[] = [
   {
     situation: "New building or fit-out",
-    advice: "Send the fire fighting drawings first. That pipework usually sets the ceiling levels for everyone else.",
+    advice: "Send the MEP drawings and BOQ together, so that we can plan every route before the ceilings close.",
+    serviceId: "mep",
+  },
+  {
+    situation: "Hydrants or sprinklers",
+    advice: "Send the approved fire fighting drawings and tell us who handles testing and approvals.",
     serviceId: "fire-fighting",
   },
   {
@@ -26,6 +31,11 @@ const allStartingPoints: readonly StartingPoint[] = [
     situation: "Systems already installed",
     advice: "Share the last service report. An AMC puts inspection and testing on a schedule.",
     serviceId: "annual-maintenance",
+  },
+  {
+    situation: "Cooling or ventilation",
+    advice: "Share the HVAC layout or the tonnage, with the built-up area and number of floors.",
+    serviceId: "hvac",
   },
 ];
 

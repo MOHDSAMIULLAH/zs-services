@@ -82,11 +82,11 @@ export function Hero() {
           ))}
         </h1>
         <p className="subhead hero-fade mt-6 max-w-[36ch] text-heading leading-snug" style={msDelay(560)}>
-          Fire protection, installed and maintained across Delhi NCR and pan-India.
+          MEP, fire fighting and HVAC works across Delhi NCR and pan-India.
         </p>
         <p className="hero-fade mt-3 max-w-[60ch] text-haze max-sm:text-base" style={msDelay(640)}>
-          Hydrant, sprinkler, fire alarm and gas suppression systems, extinguisher supply and refilling, and
-          annual maintenance for infrastructure, commercial, residential and industrial projects.
+          Plumbing, electrical, fire protection, air conditioning and ventilation, installed for infrastructure,
+          commercial, residential and industrial projects.
         </p>
         <div className="hero-fade mt-7 flex flex-wrap gap-3" style={msDelay(720)}>
           <ButtonLink href="#enquiry" className="max-sm:w-full">Discuss Your Project</ButtonLink>

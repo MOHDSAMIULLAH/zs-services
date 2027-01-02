@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { isConfigured } from "@/config/placeholders";
 import { siteConfig } from "@/config/site";
 
-export const SHARE_IMAGE_TEXT = "Fire protection systems and maintenance across Delhi NCR and pan-India";
+export const SHARE_IMAGE_TEXT = "MEP, fire fighting and HVAC works across Delhi NCR and pan-India";
 
 type PageMetadataInput = {
   readonly title: string;

@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Company Portfolio",
   description:
-    "Read or download our company profile: fire protection services, milestones, how we deliver a project, and experience including NMRC and NBCC.",
+    "Read or download our company profile: MEP, fire fighting and HVAC services, milestones, how we deliver a project, and experience including NMRC and NBCC.",
   path: "/portfolio",
 });
 

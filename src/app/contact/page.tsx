@@ -5,9 +5,9 @@ import { PageHero } from "@/components/ui/page-hero";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Our Fire Protection Team",
+  title: "Contact Our MEP, Fire & HVAC Team",
   description:
-    "Send a project enquiry, RFQ, BOQ or vendor registration request for fire protection works, extinguisher refilling or AMC in Noida, Delhi NCR and pan-India.",
+    "Send a project enquiry, RFQ, BOQ or vendor registration request for MEP, fire fighting or HVAC works, refilling or AMC in Noida, Delhi NCR and pan-India.",
   path: "/contact",
 });
 
