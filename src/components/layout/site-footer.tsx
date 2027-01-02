@@ -92,6 +92,9 @@ export function SiteFooter() {
 
         <FooterColumn title="Quick links">
           <FooterLinks items={mainNavigation} />
+          <Link href="/partners" className={`${linkClasses} flex`}>
+            Vendors and subcontractors
+          </Link>
           <a href={companyProfilePath} download className={linkClasses}>
             Company profile (PDF)
           </a>

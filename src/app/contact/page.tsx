@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import contactImage from "@/assets/images/pages/contact.jpg";
 import { EnquirySection } from "@/components/contact/enquiry-section";
+import { ButtonLink } from "@/components/ui/button";
 import { PageHero } from "@/components/ui/page-hero";
+import { enquiryPathForRequirement } from "@/lib/enquiry/links";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -19,7 +21,9 @@ export default function ContactPage() {
         intro="Project enquiries, RFQs, refilling, maintenance contracts and vendor registration all start here."
         image={contactImage}
         trail={[{ label: "Contact", href: "/contact" }]}
-      />
+      >
+        <ButtonLink href={enquiryPathForRequirement("Site Visit")}>Request a site visit</ButtonLink>
+      </PageHero>
       <EnquirySection />
     </>
   );

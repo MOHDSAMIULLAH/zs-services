@@ -12,6 +12,7 @@ export const REQUIREMENT_TYPES = [
   "Fire Extinguisher Refilling",
   "HVAC Works",
   "Annual Maintenance Contract",
+  "Site Visit",
   "Other",
 ] as const;
 

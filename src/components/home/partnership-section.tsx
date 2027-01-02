@@ -25,7 +25,7 @@ export function PartnershipSection() {
               <ButtonLink href={enquiryPathForTopic("subcontracting")} variant="outline-navy">
                 Discuss Subcontracting
               </ButtonLink>
-              <ButtonLink href={enquiryPathForTopic("partnership")} variant="outline-navy">
+              <ButtonLink href="/partners" variant="outline-navy">
                 Become a Business Partner
               </ButtonLink>
             </div>

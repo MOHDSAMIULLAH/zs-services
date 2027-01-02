@@ -15,7 +15,15 @@ export const enquiryTopics = {
     requirement: "Annual Maintenance Contract",
     opening: requirementTemplates["Annual Maintenance Contract"] ?? "",
   },
-  partnership: { requirement: "Other", opening: "We would like to register or partner as a vendor. Our requirement: " },
+  partnership: {
+    requirement: "Other",
+    opening: [
+      "We would like to register as a vendor or subcontractor.",
+      "Trade or products:",
+      "Areas we cover:",
+      "Past work:",
+    ].join("\n"),
+  },
 } as const satisfies Record<string, EnquiryTopic>;
 
 export type EnquiryTopicId = keyof typeof enquiryTopics;
@@ -23,6 +31,20 @@ export type EnquiryTopicId = keyof typeof enquiryTopics;
 export function isEnquiryTopicId(value: string): value is EnquiryTopicId {
   return Object.hasOwn(enquiryTopics, value);
 }
+
+export const partnerTypes: ReadonlyArray<{ readonly name: string; readonly detail: string }> = [
+  { name: "Main contractors and builders", detail: "Subcontract one trade or the full MEP, fire fighting and HVAC package." },
+  { name: "Material vendors", detail: "Share the products you supply and the areas you deliver to." },
+  { name: "Trade subcontractors", detail: "Tell us your trade, your team and the places you can work." },
+];
+
+export const partnerEnquiryChecklist: readonly string[] = [
+  "Company name",
+  "Trade or products",
+  "Areas you cover",
+  "Past work",
+  "Your company profile as an attachment, if you have one",
+];
 
 export const partnershipCategories: ReadonlyArray<{
   readonly topic: EnquiryTopicId;

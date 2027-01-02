@@ -1,4 +1,12 @@
 import { ButtonLink } from "@/components/ui/button";
+import { serviceLocations } from "@/config/site";
+import { DELHI_METRO_STATIONS } from "@/content/current-work";
+
+const figures = [
+  { value: DELHI_METRO_STATIONS, label: "Delhi Metro stations, ongoing projects" },
+  { value: serviceLocations.length, label: "Cities served in Delhi NCR" },
+  { value: 3, label: "Core trades: MEP, fire fighting and HVAC" },
+] as const;
 
 export function ExperienceSection() {
   return (
@@ -19,6 +27,14 @@ export function ExperienceSection() {
           </ButtonLink>
         </div>
       </div>
+      <ul className="wrap mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-3">
+        {figures.map(({ value, label }) => (
+          <li key={label} className="border-t-2 border-navy pt-4">
+            <span className="display block text-display">{value}</span>{" "}
+            <span className="mt-2 block text-slate">{label}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

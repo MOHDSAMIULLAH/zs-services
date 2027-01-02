@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...mainNavigation.map(({ href }) => href),
     ...services.map(({ id }) => servicePath(id)),
+    "/partners",
     "/locations",
     ...serviceAreas.map(({ slug }) => serviceAreaPath(slug)),
     ...legalNavigation.map(({ href }) => href),

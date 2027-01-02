@@ -93,11 +93,16 @@ export default async function ServicePage({ params }: ServicePageProps) {
               ))}
             </ul>
             <p className="mt-5 max-w-[56ch]">
-              Not everything is ready yet? Send what you have. We can fill the gaps during a site inspection.
+              Not everything is ready yet? Send what you have. We can fill the gaps during a site inspection. Ask for a date and we will confirm it with you.
             </p>
-            <ButtonLink href={enquiryPath} variant="navy" className="mt-6">
-              Send your requirement
-            </ButtonLink>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href={enquiryPath} variant="navy">
+                Send your requirement
+              </ButtonLink>
+              <ButtonLink href={enquiryPathForRequirement("Site Visit")} variant="outline-navy">
+                Request a site visit
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </section>

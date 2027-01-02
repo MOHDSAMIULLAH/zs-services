@@ -11,6 +11,13 @@ export const requirementTemplates: Partial<Readonly<Record<RequirementType, stri
     "Hydrostatic test needed (yes, no or not sure):",
     "Pickup address:",
   ].join("\n"),
+  "Site Visit": [
+    "Preferred date and time:",
+    "Type of building:",
+    "Systems (MEP, fire, HVAC):",
+    "Site address:",
+    "New work or AMC:",
+  ].join("\n"),
   "Annual Maintenance Contract": [
     "Systems to cover (MEP, fire, HVAC):",
     "Type of building and number of floors:",

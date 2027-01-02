@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import nextConfig from "../next.config";
+import sitemap from "@/app/sitemap";
 import { mainNavigation } from "@/config/navigation";
 import { companyProfilePath, serviceLocations, siteConfig } from "@/config/site";
 import { requirementTemplates } from "@/content/enquiry-templates";
@@ -39,7 +40,7 @@ describe("services", () => {
   });
 
   it("keep the same order in the enquiry form", () => {
-    expect(REQUIREMENT_TYPES).toEqual([...services.map(({ requirement }) => requirement), "Other"]);
+    expect(REQUIREMENT_TYPES).toEqual([...services.map(({ requirement }) => requirement), "Site Visit", "Other"]);
   });
 
   it("all belong to a group shown on the Services page", () => {
@@ -163,4 +164,8 @@ it("shows the office on an embedded Google map that the security policy allows",
   const rules = (await nextConfig.headers?.()) ?? [];
   const policy = rules[0]?.headers.find((header) => header.key === "Content-Security-Policy")?.value;
   expect(policy).toContain(`frame-src 'self' ${url.origin}`);
+});
+
+it("lists the vendor and subcontractor page in the sitemap", () => {
+  expect(sitemap().map(({ url }) => new URL(url).pathname)).toContain("/partners");
 });

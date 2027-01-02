@@ -13,6 +13,12 @@ describe("enquiry prefill", () => {
     expect(fromQuery("requirement=Annual+Maintenance+Contract")?.opening).toContain("Last service date:");
   });
 
+  it("adds the details template for a site visit", () => {
+    const visit = fromQuery("requirement=Site+Visit");
+    expect(visit?.requirement).toBe("Site Visit");
+    expect(visit?.opening).toContain("Preferred date and time:");
+  });
+
   it("leaves the details empty for a requirement without a template", () => {
     expect(fromQuery("requirement=Fire+Fighting")).toEqual({ requirement: "Fire Fighting", opening: "" });
     expect(fromQuery("requirement=MEP+Works")).toEqual({ requirement: "MEP Works", opening: "" });
