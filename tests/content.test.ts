@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import nextConfig from "../next.config";
 import sitemap from "@/app/sitemap";
@@ -130,13 +130,13 @@ describe("projects", () => {
   });
 });
 
-it("company profile download has eight A4 pages and no blank Letter page", () => {
+it("company profile download has nineteen A4 pages and no blank Letter page", () => {
   const pdf = readFileSync(`public${companyProfilePath}`, "latin1");
   const pageSizes = [...pdf.matchAll(/\/MediaBox ?\[0 0 ([\d.]+) ([\d.]+)\]/g)].map(([, width, height]) => [
     Math.round(Number(width)),
     Math.round(Number(height)),
   ]);
-  expect(pageSizes).toEqual(Array.from({ length: 8 }, () => [595, 842]));
+  expect(pageSizes).toEqual(Array.from({ length: 19 }, () => [595, 842]));
 });
 
 describe("portfolio", () => {
@@ -168,4 +168,8 @@ it("shows the office on an embedded Google map that the security policy allows",
 
 it("lists the vendor and subcontractor page in the sitemap", () => {
   expect(sitemap().map(({ url }) => new URL(url).pathname)).toContain("/partners");
+});
+
+it("company profile download stays small enough for a phone", () => {
+  expect(statSync(`public${companyProfilePath}`).size).toBeLessThan(4 * 1024 * 1024);
 });

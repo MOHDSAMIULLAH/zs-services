@@ -1,6 +1,9 @@
 /** Prints the /company-profile page to the PDF that visitors download. Run `npm run build` first. */
 import { execFile, spawn } from "node:child_process";
 import { once } from "node:events";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { promisify } from "node:util";
 import { companyProfilePath } from "../src/config/site.ts";
 
@@ -10,6 +13,9 @@ const START_TIMEOUT_MS = 20_000;
 const PRINT_TIMEOUT_MS = 60_000;
 const chrome = process.env.CHROME_PATH ?? "google-chrome";
 const output = `public${companyProfilePath}`;
+const ghostscript = process.env.GHOSTSCRIPT_PATH ?? "gs";
+const COMPRESS_TIMEOUT_MS = 60_000;
+const run = promisify(execFile);
 
 async function waitForPage(): Promise<void> {
   const deadline = Date.now() + START_TIMEOUT_MS;
@@ -28,15 +34,24 @@ const serverExit = once(server, "exit").then(([code]) => {
   throw new Error(`The website stopped early with exit code ${code}. Is port ${PORT} in use, or is the build missing?`);
 });
 
+const workDirectory = await mkdtemp(join(tmpdir(), "company-profile-"));
 try {
   await Promise.race([waitForPage(), serverExit]);
-  await promisify(execFile)(
+  const printed = join(workDirectory, "printed.pdf");
+  await run(
     chrome,
-    ["--headless", "--no-pdf-header-footer", "--virtual-time-budget=10000", `--print-to-pdf=${output}`, PAGE_URL],
+    ["--headless", "--no-pdf-header-footer", "--virtual-time-budget=10000", `--print-to-pdf=${printed}`, PAGE_URL],
     { timeout: PRINT_TIMEOUT_MS },
+  );
+  // Chrome embeds photographs at full size. This brings them down to screen resolution for phone downloads.
+  await run(
+    ghostscript,
+    ["-sDEVICE=pdfwrite", "-dPDFSETTINGS=/ebook", "-dCompatibilityLevel=1.4", "-dNOPAUSE", "-dBATCH", "-dQUIET", `-sOutputFile=${output}`, printed],
+    { timeout: COMPRESS_TIMEOUT_MS },
   );
   console.log(`Saved ${output}`);
 } finally {
   serverExit.catch(() => {});
   server.kill();
+  await rm(workDirectory, { recursive: true, force: true });
 }

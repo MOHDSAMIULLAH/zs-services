@@ -175,7 +175,8 @@ npm run build
 npm run build:profile
 ```
 
-This needs Google Chrome. If it is not found as `google-chrome`, set `CHROME_PATH`. Commit the new PDF and deploy again.
+This needs Google Chrome and Ghostscript, which shrinks the file. If they are not found as `google-chrome` and `gs`,
+set `CHROME_PATH` and `GHOSTSCRIPT_PATH`. Commit the new PDF and deploy again.
 
 The older profile PDFs are in `private/`, which git ignores. They list work you do not offer on the website, and one holds an internal note, so do not publish them.
 
@@ -233,7 +234,8 @@ Terms page and kept in `src/content/image-credits.ts`. They cover `current-work/
 `industries/metro-transit.jpg`, `projects/sample-metro-hose-reel.jpg` and the fire photographs in `services`. Remove a
 credit only when you replace its photograph.
 
-The pictures in `profile` are illustrations from the owner's own company profile.
+The pictures in `profile` are illustrations from the owner's own company profile. The PDF uses only those and photographs
+that need no credit, and labels each one as illustrative.
 
 These photographs are CC0 and need no credit:
 

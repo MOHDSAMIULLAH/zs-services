@@ -484,6 +484,8 @@
   }
 
   .profile-sheet {
+    /* Compression loses joined letters such as "fi", which would break search and copy in the PDF. */
+    font-variant-ligatures: none;
     width: 210mm;
     height: 297mm;
     break-after: page;
